@@ -1,4 +1,4 @@
-const projects = [
+const allProjects = [
 	{
 		name: "Euler-Lagrange",
 		date: "June 2026",
@@ -291,6 +291,16 @@ const projects = [
 	},
 ];
 
+const isEmbeddedConstellation = Boolean(document.querySelector(".portfolio-embed"));
+const projects = isEmbeddedConstellation
+	? allProjects.filter(project => !project.types.includes("training"))
+	: allProjects;
+const portfolioAssetBase = new URL(".", document.currentScript.src);
+
+function projectImageUrl(source) {
+	return new URL(source, portfolioAssetBase).href;
+}
+
 const namespace = "http://www.w3.org/2000/svg";
 const constellation = document.querySelector("#constellation");
 const svg = document.querySelector("#connections");
@@ -313,8 +323,20 @@ const connectionMotions = new WeakMap();
 let connectionDelayTimer;
 let connectionGeneration = 0;
 let connectionsPending = false;
-const connectionVisibility = { type: true, client: false, topic: false };
+const connectionVisibility = {
+	type: true,
+	client: false,
+	topic: false,
+};
 const categoryLabels = { type: "type", client: "client", topic: "topic" };
+const embeddedTypeCenters = {
+	"citizen science": { x: 150, y: 275 },
+	education: { x: 425, y: 105 },
+	podcasts: { x: 790, y: 165 },
+	video: { x: 190, y: 555 },
+	visuals: { x: 485, y: 360 },
+	writing: { x: 800, y: 475 },
+};
 const projectMoveDuration = 1100;
 const connectionDrawDuration = 750;
 
@@ -329,7 +351,7 @@ function renderProjectStats() {
 	projectStats.replaceChildren();
 	const icon = document.createElement("img");
 	icon.className = "project-stats-icon";
-	icon.src = "../coffee-cup-2.svg";
+	icon.src = new URL("../coffee-cup-2.svg", portfolioAssetBase).href;
 	icon.alt = "";
 	icon.setAttribute("aria-hidden", "true");
 	projectStats.append(icon);
@@ -368,12 +390,13 @@ function updateViewButtons() {
 }
 
 function updateTheme(lightMode) {
+	if (!themeToggle) return;
 	document.body.classList.toggle("light-mode", lightMode);
 	const nextMode = lightMode ? "dark" : "light";
 	themeToggle.setAttribute("aria-label", `Switch to ${nextMode} mode`);
 	themeToggle.querySelector(".theme-icon--sun").hidden = lightMode;
 	themeToggle.querySelector(".theme-icon--moon").hidden = !lightMode;
-	themeColorMeta.content = getComputedStyle(document.body).getPropertyValue("--portfolio-background").trim();
+	if (themeColorMeta) themeColorMeta.content = getComputedStyle(document.body).getPropertyValue("--portfolio-background").trim();
 }
 
 function createSvgElement(tag, attributes = {}) {
@@ -390,7 +413,7 @@ function createProjectStar(project, projectIndex, className = "star", showHoverD
 	star.dataset.project = projectIndex;
 	if (project.image) {
 		const image = document.createElement("img");
-		image.src = project.image;
+		image.src = projectImageUrl(project.image);
 		image.alt = "";
 		image.loading = "lazy";
 		star.append(image);
@@ -740,6 +763,7 @@ function placeTimelineProjects() {
 	const laneStep = Math.max(1, (starSize + 6) / scaleY);
 	const maxLane = Math.max(1, Math.floor((Math.min(axisY, 700 - axisY) - starSize / (2 * scaleY)) / laneStep));
 	const blockedRects = [projectStats, themeToggle]
+		.filter(Boolean)
 		.filter(element => getComputedStyle(element).display !== "none")
 		.map(element => element.getBoundingClientRect());
 	const placedPositions = [];
@@ -895,7 +919,7 @@ function placeProjects() {
 
 	const groups = [...groupMap.entries()].sort(([a], [b]) => a.localeCompare(b));
 	const verticalGutter = 80;
-	const verticalShift = 18;
+	const verticalShift = isEmbeddedConstellation ? 130 : 18;
 	const contentHeight = 700 - verticalGutter * 2;
 	let columns = 1;
 	let largestCellSide = 0;
@@ -916,10 +940,13 @@ function placeProjects() {
 		const row = Math.floor(groupIndex / columns);
 		const cellWidth = 1000 / columns;
 		const cellHeight = contentHeight / rows;
-		const center = {
+		const gridCenter = {
 			x: cellWidth * (column + 0.5),
 			y: verticalGutter + cellHeight * (row + 0.5) - verticalShift,
 		};
+		const center = isEmbeddedConstellation
+			? embeddedTypeCenters[label] || gridCenter
+			: gridCenter;
 		indices.forEach((projectIndex, memberIndex) => {
 			const angle = memberIndex * 2.399963;
 			const radius = indices.length === 1 ? 0 : 26 + Math.sqrt(memberIndex) * Math.min(40, cellWidth * 0.13, cellHeight * 0.13);
@@ -973,7 +1000,7 @@ function renderMobileCards() {
 		card.className = "project-card";
 		if (project.image) {
 			const image = document.createElement("img");
-			image.src = project.image;
+			image.src = projectImageUrl(project.image);
 			image.alt = "";
 			image.loading = "lazy";
 			card.append(image);
@@ -1071,7 +1098,7 @@ function openProject(project) {
 	if (project.image) {
 		const image = document.createElement("img");
 		image.className = "dialog-image";
-		image.src = project.image;
+		image.src = projectImageUrl(project.image);
 		image.alt = "";
 		dialogContent.append(image);
 	}
@@ -1115,7 +1142,7 @@ document.querySelectorAll(".connection-toggle").forEach(button => {
 		if (activeMode === "type") placeProjects();
 	});
 });
-themeToggle.addEventListener("click", () => updateTheme(!document.body.classList.contains("light-mode")));
+themeToggle?.addEventListener("click", () => updateTheme(!document.body.classList.contains("light-mode")));
 document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => {
 	if (event.target === dialog) dialog.close();

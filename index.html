@@ -4,170 +4,172 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="theme-color" content="#f5f7dc">
+		<meta name="description" content="Simone Ramello — science communicator, mathematician, visual storyteller, writer and editor.">
 		<title>Simone Ramello</title>
 		<link rel="icon" type="image/svg+xml" href="puzzle.svg">
-		<link rel="stylesheet" href="style.css">
+		<link rel="stylesheet" href="styles.css">
 		<script src="accent.js" defer></script>
 	</head>
 	<body data-accent-color="coral">
-		<header class="site-header">
-			<nav class="site-nav" id="site-navigation" aria-label="Main navigation">
-				<a href="#about">About</a>
-				<a href="#research">Research communication</a>
-				<a href="#training">Training</a>
-				<a href="mailto:ciao@simoneramello.it">Get in touch</a>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<aside class="site-sidebar" aria-label="Navigation and about">
+			<header class="site-header">
+				<nav class="site-nav" aria-label="Main navigation">
+					<a href="#work">Work</a>
+					<a href="#services">Services</a>
+					<a href="mailto:ciao@simoneramello.it">Get in touch <span aria-hidden="true">→</span></a>
+				</nav>
+			</header>
+			<section class="sidebar-about" id="about" aria-label="About">
+				<p class="sidebar-about__label" aria-hidden="true">about</p>
+				<div class="about-layout">
+					<img class="about-image" src="IMG_4044.jpeg" alt="Simone Ramello speaking at an event" width="1334" height="1792" loading="lazy" decoding="async">
+					<div class="about-copy">
+						<p>I work as a <strong>communication officer</strong> for the <a href="https://qbio.di.unito.it">Quantitative Biology group</a> and the <a href="https://mirri-it.it">Italian National Node of MIRRI-ERIC</a>, a <strong>visual storyteller</strong> for the <a href="https://cmcc.it">Euro-Mediterranean Center on Climate Change</a>, and a writer and editor.</p>
+						<p>I also co-founded <a href="https://collettivo-ottavia.it">Collettivo Ottavia</a>, an <i>urban lab</i> exploring data and society, education, and visual arts.</p>
+						<ul class="education" aria-label="Education">
+							<li><span>2024–2026</span> Master in Science Communication · SISSA</li>
+							<li><span>2021–2024</span> PhD in Mathematics · Mathematics Münster</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+		</aside>
+
+		<main id="main">
+			<div class="page-controls">
 				<div class="accent-picker" role="group" aria-label="Accent colour">
 					<button class="accent-picker__button" type="button" data-accent="coral" aria-label="Use coral accent" aria-pressed="true" title="Coral"></button>
 					<button class="accent-picker__button" type="button" data-accent="lilac" aria-label="Use lilac-purple accent" aria-pressed="false" title="Lilac-purple"></button>
 					<button class="accent-picker__button" type="button" data-accent="teal" aria-label="Use teal accent" aria-pressed="false" title="Teal"></button>
 				</div>
-			</nav>
-		</header>
-
-		<main>
-			<section class="hero section-wrap" id="home" aria-labelledby="hero-title">
-				<div class="hero__content">
-					<h1 id="hero-title">Ciao! I’m<br><span>Simone Ramello</span>.</h1>
-					<p class="hero__intro">I help researchers communicate their work at the subtle intersection of clarity, rigour, and imagination.</p>
+			</div>
+			<section class="intro" id="home" aria-labelledby="intro-title">
+				<div class="intro__copy">
+					<h1 id="intro-title">Ciao! I’m <em>Simone Ramello.</em></h1>
+					<p class="intro__statement">I am a science communicator, visual storyteller, and mathematician.</p>
 				</div>
-				<div class="hero__ornament" aria-hidden="true"></div>
+				<span class="intro__coffee-cup" aria-hidden="true"></span>
 			</section>
 
-			<section class="about section-wrap section-rule" id="about" aria-labelledby="about-title">
-				<div class="section-content">
-					<h2 class="section-title" id="about-title"><span>About</span></h2>
-					<div class="about__intro">
-						<figure class="about__portrait framed-image">
-							<img src="IMG_4044.jpeg" alt="Simone Ramello speaking at an event" loading="lazy">
-						</figure>
-						<div class="prose">
-							<p>I work as a communication officer for the <a href="https://qbio.di.unito.it">Quantitative Biology group</a> and the <a href="https://mirri-it.it">Italian National Node of MIRRI-ERIC</a>, a visual storyteller for the <a href="https://cmcc.it">Euro-Mediterranean Center on Climate Change</a>, and a writer and editor.</p>
-							<p>I also co-founded <a href="https://collettivo-ottavia.it">Collettivo Ottavia</a>, an <i>urban lab</i> exploring data and society, education, and visual arts.</p>
-							<div class="timeline-scroll" tabindex="0" aria-label="Career timeline. Scroll horizontally to explore all three milestones.">
-								<div class="timeline">
-									<div class="timeline__item">
-										<span class="timeline__asterisk" aria-hidden="true">✳︎</span>
-										<h3>2021–2024</h3>
-										<p>PhD in Mathematics</p>
-										<p class="timeline__institution">Cluster of Excellence Mathematics Münster</p>
-									</div>
-									<div class="timeline__item">
-										<span class="timeline__asterisk" aria-hidden="true">✳︎</span>
-										<h3>2024–2026</h3>
-										<p>Master in Science Communication</p>
-										<p class="timeline__institution">International School for Advanced Studies (SISSA)</p>
-									</div>
-									<div class="timeline__item">
-										<span class="timeline__asterisk" aria-hidden="true">✳︎</span>
-										<h3>2026+</h3>
-										<p>Freelance Science Communicator</p>
-									</div>
-								</div>
-							</div>
+			<section class="section work" id="work" aria-labelledby="work-title">
+				<div class="section-heading">
+					<h2 id="work-title">Selected <em>work</em></h2>
+				</div>
+				<div class="project-grid">
+					<article class="project-card">
+						<a class="project-card__image project-card__image--cover" href="https://www.thelancet.com/journals/ebiom/article/PIIS2352-3964(26)00354-3/fulltext" target="_blank" rel="noopener noreferrer" aria-label="Read the eBioMedicine research paper">
+							<img src="ebm.jpg" alt="Cover illustration for an eBioMedicine paper on the gut microbiome and multiple sclerosis" width="2480" height="3331" loading="lazy" decoding="async">
+						</a>
+						<div class="project-card__copy">
+							<p class="project-meta">QBio</p>
+							<h3><a href="https://www.thelancet.com/journals/ebiom/article/PIIS2352-3964(26)00354-3/fulltext" target="_blank" rel="noopener noreferrer">eBioMedicine cover <span aria-hidden="true">→</span></a></h3>
+							<p><strong>Cover illustration</strong> for a study on gut microbiome profiling and multiple sclerosis, selected for an eBioMedicine issue.</p>
 						</div>
-					</div>
-				</div>
-			</section>
+					</article>
 
-			<section class="clients section-wrap section-rule" aria-labelledby="clients-title">
-				<div class="section-content">
-					<h2 class="section-title" id="clients-title"><span>Selected clients</span></h2>
-					<div class="client-logo-window" tabindex="0" aria-label="Organization logos. Focus or hover to pause the scroll.">
-						<div class="client-logo-track">
-							<ul class="client-logos">
-								<li class="client-logo client-logo--qbio"><a href="https://qbio.di.unito.it" aria-label="QBio official website"><img src="assets/client-logos/qbio.png" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://mirri-it.it" aria-label="MIRRI-IT official website"><img src="assets/client-logos/mirri-it.png" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://www.cmcc.it" aria-label="CMCC official website"><img src="assets/client-logos/cmcc.png" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://www.mondadori.com" aria-label="Gruppo Mondadori official website"><img src="assets/client-logos/mondadori.jpg" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://www.zanichelli.it" aria-label="Zanichelli official website"><img src="assets/client-logos/zanichelli.png" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo client-logo--alpha"><a href="https://www.alphatest.it" aria-label="Alpha Test official website"><img src="assets/client-logos/alpha-test.svg" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://www.ictp.it" aria-label="ICTP official website"><img src="assets/client-logos/ictp.png" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://www.uni-muenster.de/MathematicsMuenster/" aria-label="Cluster of Excellence Mathematics Münster official website"><img src="assets/client-logos/mathematics-muenster.svg" alt="" loading="lazy" decoding="async"></a></li>
-							</ul>
-							<ul class="client-logos client-logos--duplicate" aria-hidden="true">
-								<li class="client-logo client-logo--qbio"><a href="https://qbio.di.unito.it" aria-label="QBio official website" tabindex="-1"><img src="assets/client-logos/qbio.png" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://mirri-it.it" aria-label="MIRRI-IT official website" tabindex="-1"><img src="assets/client-logos/mirri-it.png" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://www.cmcc.it" aria-label="CMCC official website" tabindex="-1"><img src="assets/client-logos/cmcc.png" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://www.mondadori.com" aria-label="Gruppo Mondadori official website" tabindex="-1"><img src="assets/client-logos/mondadori.jpg" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://www.zanichelli.it" aria-label="Zanichelli official website" tabindex="-1"><img src="assets/client-logos/zanichelli.png" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo client-logo--alpha"><a href="https://www.alphatest.it" aria-label="Alpha Test official website" tabindex="-1"><img src="assets/client-logos/alpha-test.svg" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://www.ictp.it" aria-label="ICTP official website" tabindex="-1"><img src="assets/client-logos/ictp.png" alt="" loading="lazy" decoding="async"></a></li>
-								<li class="client-logo"><a href="https://www.uni-muenster.de/MathematicsMuenster/" aria-label="Cluster of Excellence Mathematics Münster official website" tabindex="-1"><img src="assets/client-logos/mathematics-muenster.svg" alt="" loading="lazy" decoding="async"></a></li>
-							</ul>
+					<article class="project-card">
+						<a class="project-card__image project-card__image--cover" href="https://www.behance.net/gallery/251132541/The-shape-of-progression" target="_blank" rel="noopener noreferrer" aria-label="View The shape of progression on Behance">
+							<img src="progression.png" alt="Data-driven illustration of mutations appearing and interacting within a tumour" width="1400" height="1980" loading="lazy" decoding="async">
+						</a>
+						<div class="project-card__copy">
+							<p class="project-meta">QBio</p>
+							<h3><a href="https://www.behance.net/gallery/251132541/The-shape-of-progression" target="_blank" rel="noopener noreferrer">The shape of progression <span aria-hidden="true">→</span></a></h3>
+							<p>A <strong>data-driven thesis cover</strong> illustrating how mutations appear and interact within a tumour.</p>
 						</div>
-					</div>
-				</div>
-			</section>
+					</article>
 
-			<section class="research section-wrap section-rule" id="research" aria-labelledby="research-title">
-				<div class="section-content">
-					<h2 class="section-title" id="research-title"><span>Research communication</span></h2>
-					<div class="prose research-intro">
-						<ul class="research-intro__list">
-							<li>I develop <b>communication strategies</b> for research groups, institutions, consortia, and multi-partner research projects. I support researchers in establishing their online presence through social media, websites, and digital content.</li>
-							<li>I help researchers design <b>outreach activities</b>, organize conferences, and build citizen science initiatives.</li>
-							<li>I support <b>science-art interactions</b>, design visual storytelling solutions to communicate scientific content, and combine rigour and creativity in information design and data visualization.</li>
-						</ul>
-					</div>
-					<div class="creative-storytelling">
-						<div class="creative-storytelling__grid">
-							<article class="work-card">
-							<a class="work-card__image framed-image" href="ebm.jpg" aria-label="View eBioMedicine cover illustration at full size">
-								<img src="ebm.jpg" alt="Cover illustration for an eBioMedicine research paper" loading="lazy">
-							</a>
-							<h3>eBioMedicine cover</h3>
-							<p>An illustration for a study on gut microbiome profiling and multiple sclerosis, selected for the cover of an eBioMedicine issue.</p>
-							<a class="button-link work-card__button" href="https://www.behance.net/simoneramello/" target="_blank" rel="noopener noreferrer">More on Behance</a>
-						</article>
-						<article class="work-card">
-							<div class="work-card__image framed-image">
-								<img src="Animazione video.gif" alt="Animated visual for the ON-AIR project" loading="lazy">
-							</div>
-							<h3>ON-AIR in a nutshell</h3>
-							<p>I have realized a series of short video interviews to researchers, to showcase the project <i>ON-AIR: Artificial Intelligence and Integrated Omics for Precision Oncology</i>.</p>
-							<a class="button-link work-card__button" href="https://onair.di.unito.it" target="_blank" rel="noopener noreferrer">Watch on the ON-AIR website</a>
-						</article>
-						<article class="work-card">
-							<div class="creative-storytelling__podcast-image framed-image">
-								<img src="assets/on-a-tangent-cover.jpg" alt="Cover artwork for the On A Tangent podcast" loading="lazy" decoding="async">
-							</div>
-							<h3>On A Tangent</h3>
-							<p>A podcast I designed, hosted, and produced for its first season, sharing the stories behind mathematics through conversations with early-career researchers.</p>
-							<a class="button-link work-card__button" href="https://open.spotify.com/show/0KXZ3qf0H6t1cYifSJVEYB" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
-						</article>
+					<article class="project-card">
+						<a class="project-card__image" href="https://open.spotify.com/show/0KXZ3qf0H6t1cYifSJVEYB" target="_blank" rel="noopener noreferrer" aria-label="Listen to On A Tangent on Spotify">
+							<img src="assets/on-a-tangent-cover.jpg" alt="Cover artwork for the On A Tangent mathematics podcast" width="528" height="528" loading="lazy" decoding="async">
+						</a>
+						<div class="project-card__copy">
+							<p class="project-meta">Mathematics Münster</p>
+							<h3><a href="https://open.spotify.com/show/0KXZ3qf0H6t1cYifSJVEYB" target="_blank" rel="noopener noreferrer">On A Tangent <span aria-hidden="true">→</span></a></h3>
+							<p><strong>First-season podcast conversations</strong> with early-career researchers about the stories behind mathematics.</p>
 						</div>
-					</div>
-				</div>
-			</section>
+					</article>
 
-			<section class="training section-wrap section-rule" id="training" aria-labelledby="training-title">
-				<div class="section-content">
-					<h2 class="section-title" id="training-title"><span>Training</span></h2>
-					<div class="training__content">
-						<figure class="training__image framed-image">
-							<img src="training1.jpeg" alt="Simone leading a storytelling workshop for mathematicians" loading="lazy">
-						</figure>
-						<div class="prose">
+					<article class="project-card">
+						<div class="project-card__image">
+							<img src="training1.jpeg" alt="Simone leading a storytelling workshop for mathematicians" width="1034" height="760" loading="lazy" decoding="async">
+						</div>
+						<div class="project-card__copy">
+							<p class="project-meta">Mathematics Münster</p>
 							<h3>Storytelling for the working mathematician</h3>
-							<p>How can we use stories to communicate mathematics?<br>In this workshop, targeted at early-career mathematicians, we walk through the basics of science communication and the central ideas of storytelling. We learn how to identify the fundamental parts of a story and its workings. We then see how storytelling can be used in the communication of scientific research, and mathematics in particular.</p>
-							<blockquote class="training-quote">
-								<p>“Simone is really a great workshop host, because he combines and conveys a sense of ease and humour with solid knowledge and experience so well.”</p>
-								<cite>Victoria Liesche, Science Communication and Public Relations, Cluster of Excellence Mathematics Münster</cite>
-							</blockquote>
+							<p>A workshop for early-career mathematicians on science communication, story structure, and applying storytelling to mathematical research.</p>
 						</div>
-					</div>
+					</article>
 				</div>
 			</section>
+
+			<section class="section clients" id="clients" aria-labelledby="clients-title">
+				<div class="section-heading">
+					<h2 id="clients-title">Selected clients</h2>
+				</div>
+				<ul class="client-list">
+					<li><a href="https://qbio.di.unito.it" aria-label="QBio website"><img src="assets/client-logos/qbio.png" alt="" loading="lazy" decoding="async"></a></li>
+					<li><a href="https://mirri-it.it" aria-label="MIRRI-IT website"><img src="assets/client-logos/mirri-it.png" alt="" loading="lazy" decoding="async"></a></li>
+					<li><a href="https://www.cmcc.it" aria-label="CMCC website"><img src="assets/client-logos/cmcc.png" alt="" loading="lazy" decoding="async"></a></li>
+					<li><a href="https://www.mondadori.com" aria-label="Gruppo Mondadori website"><img src="assets/client-logos/mondadori.jpg" alt="" loading="lazy" decoding="async"></a></li>
+					<li><a href="https://www.zanichelli.it" aria-label="Zanichelli website"><img src="assets/client-logos/zanichelli.png" alt="" loading="lazy" decoding="async"></a></li>
+					<li><a href="https://www.alphatest.it" aria-label="Alpha Test website"><img src="assets/client-logos/alpha-test.svg" alt="" loading="lazy" decoding="async"></a></li>
+					<li><a href="https://www.ictp.it" aria-label="ICTP website"><img src="assets/client-logos/ictp.png" alt="" loading="lazy" decoding="async"></a></li>
+					<li><a href="https://www.uni-muenster.de/MathematicsMuenster/" aria-label="Mathematics Münster website"><img src="assets/client-logos/mathematics-muenster.svg" alt="" loading="lazy" decoding="async"></a></li>
+				</ul>
+			</section>
+
+			<section class="section services" id="services" aria-labelledby="services-title">
+				<div class="section-heading">
+					<h2 id="services-title"><em>Services</em></h2>
+				</div>
+				<div class="services-list">
+					<article>
+						<div class="service-heading">
+							<svg class="service-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" d="M128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24M84 140a12 12 0 1 1 12-12a12 12 0 0 1-12 12m44 0a12 12 0 1 1 12-12a12 12 0 0 1-12 12m44 0a12 12 0 1 1 12-12a12 12 0 0 1-12 12"/></svg>
+							<h3>Strategy &amp; editorial</h3>
+						</div>
+						<p>I help researchers develop an <strong>online presence</strong>, choose the right channels, and give their communication a clear direction.</p>
+					</article>
+					<article>
+						<div class="service-heading">
+							<svg class="service-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" d="M232 32a8 8 0 0 0-8-8c-44.08 0-89.31 49.71-114.43 82.63A60 60 0 0 0 32 164c0 30.88-19.54 44.73-20.47 45.37A8 8 0 0 0 16 224h76a60 60 0 0 0 57.37-77.57C182.3 121.31 232 76.08 232 32m-107.58 81.55q5.14-6.66 10.09-12.55A76.2 76.2 0 0 1 155 121.49q-5.9 4.94-12.55 10.09a60.5 60.5 0 0 0-18.03-18.03m42.7-2.68a92.6 92.6 0 0 0-22-22c31.78-34.53 55.75-45 69.9-47.91c-2.85 14.16-13.37 38.13-47.9 69.91"/></svg>
+							<h3>Visual storytelling</h3>
+						</div>
+						<p>I design <strong>visual storytelling</strong> solutions to communicate scientific content, combining rigour and creativity in information design.</p>
+					</article>
+					<article>
+						<div class="service-heading">
+							<svg class="service-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" d="M64.12 147.8a4 4 0 0 1-4 4.2H16a8 8 0 0 1-7.8-6.17a8.35 8.35 0 0 1 1.62-6.93A67.8 67.8 0 0 1 37 117.51a40 40 0 1 1 66.46-35.8a3.94 3.94 0 0 1-2.27 4.18A64.08 64.08 0 0 0 64 144c0 1.28 0 2.54.12 3.8m182-8.91A67.76 67.76 0 0 0 219 117.51a40 40 0 1 0-66.46-35.8a3.94 3.94 0 0 0 2.27 4.18A64.08 64.08 0 0 1 192 144c0 1.28 0 2.54-.12 3.8a4 4 0 0 0 4 4.2H240a8 8 0 0 0 7.8-6.17a8.33 8.33 0 0 0-1.63-6.94Zm-89 43.18a48 48 0 1 0-58.37 0A72.13 72.13 0 0 0 65.07 212A8 8 0 0 0 72 224h112a8 8 0 0 0 6.93-12a72.15 72.15 0 0 0-33.74-29.93Z"/></svg>
+							<h3>Public engagement &amp; outreach</h3>
+						</div>
+						<p>I create <strong>outreach and participatory formats</strong> that bring research into conversation with broader audiences.</p>
+					</article>
+					<article>
+						<div class="service-heading">
+							<svg class="service-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h13.39a8 8 0 0 0 7.23-4.57a48 48 0 0 1 86.76 0a8 8 0 0 0 7.23 4.57H216a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16M104 168a32 32 0 1 1 32-32a32 32 0 0 1-32 32m112 32h-56.57a64 64 0 0 0-13.16-16H192a8 8 0 0 0 8-8V80a8 8 0 0 0-8-8H64a8 8 0 0 0-8 8v96a8 8 0 0 0 6 7.75A63.7 63.7 0 0 0 48.57 200H40V56h176Z"/></svg>
+							<h3>Training</h3>
+						</div>
+						<p>I develop workshops and training courses for researchers, especially mathematicians, pupils, and teachers.</p>
+					</article>
+				</div>
+			</section>
+
 		</main>
 
-		<footer class="site-footer section-wrap">
-			<div class="footer-meta">
-				<small>© Simone Ramello. Valkyrie font by <a href="https://mbtype.com/" target="_blank" rel="noopener noreferrer">Matthew Butterick</a>. Photographs by <a href="https://www.instagram.com/giulia.venus/" target="_blank" rel="noopener noreferrer">Giulia Venus</a>.</small>
-				<small>Partita IVA/VAT number 01771300058</small>
-			</div>
-			<div class="footer-links">
-				<a href="https://www.linkedin.com/in/simone-ramello/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-				<a href="mailto:ciao@simoneramello.it">Email</a>
+		<footer class="site-footer">
+			<div class="site-footer__starfield" aria-hidden="true"></div>
+			<section class="contact" id="contact" aria-labelledby="contact-title">
+				<h2 id="contact-title">Get in touch</h2>
+				<a href="mailto:ciao@simoneramello.it">ciao@simoneramello.it <span aria-hidden="true">→</span></a>
+			</section>
+			<div class="site-footer__meta">
+				<span>© Simone Ramello · VAT 01771300058</span>
+				<small class="icon-attribution"><a href="https://mbtype.com/" target="_blank" rel="noopener noreferrer">Valkyrie by Matthew Butterick</a> · Photographs by <a href="https://www.instagram.com/giulia.venus/" target="_blank" rel="noopener noreferrer">Giulia Venus</a></small>
+				<div class="site-footer__links">
+					<a href="https://www.linkedin.com/in/simone-ramello/" target="_blank" rel="noopener noreferrer">LinkedIn →</a>
+					<a href="mailto:ciao@simoneramello.it">Email</a>
+				</div>
 			</div>
 		</footer>
 	</body>
