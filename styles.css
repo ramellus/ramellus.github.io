@@ -613,6 +613,7 @@ strong {
 
 .services {
 	border-top: 1px solid var(--text);
+	border-bottom: 1px solid var(--text);
 	background: var(--accent);
 	color: var(--background);
 }
