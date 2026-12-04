@@ -99,8 +99,23 @@ a {
 	text-underline-offset: 0.17em;
 }
 
-a:hover {
-	color: var(--accent);
+a:not(:has(img)):not(.site-nav a) {
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	padding: 0.04em 0.08em;
+	margin-inline: -0.08em;
+	background-image: linear-gradient(var(--text), var(--text));
+	background-position: left center;
+	background-repeat: no-repeat;
+	background-size: 0 100%;
+	transition: color 180ms ease, background-size 220ms ease;
+}
+
+a:not(:has(img)):not(.site-nav a):hover,
+a:not(:has(img)):not(.site-nav a):focus-visible {
+	color: var(--background);
+	background-size: 100% 100%;
+	text-decoration-color: transparent;
 }
 
 a:focus-visible {
@@ -278,10 +293,6 @@ strong {
 	text-decoration: none;
 }
 
-.site-footer a:hover {
-	color: var(--background);
-}
-
 .site-nav a {
 	display: flex;
 	align-items: center;
@@ -293,6 +304,11 @@ strong {
 .site-nav a:last-child {
 	color: var(--accent);
 	border-bottom: 1px solid var(--rule);
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+	color: var(--accent);
 }
 
 .accent-picker {
@@ -526,15 +542,10 @@ strong {
 
 .project-card h3 a {
 	text-decoration: none;
-	transition: color 160ms ease;
 }
 
-.project-card h3 a:hover {
-	color: var(--accent);
-}
-
-.services .project-card h3 a:hover,
-.services .project-card h3 a:hover span {
+.project-card h3 a:hover,
+.project-card h3 a:hover span {
 	color: var(--background);
 }
 
@@ -759,6 +770,15 @@ strong {
 	font-size: clamp(1.1rem, 1.45vw, 1.3rem);
 }
 
+.about-copy__icon {
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	margin-inline-end: 0.25em;
+	color: var(--accent);
+	vertical-align: -0.15em;
+}
+
 .about-copy strong {
 	color: var(--accent);
 }
@@ -883,6 +903,12 @@ strong {
 
 .icon-attribution a {
 	color: var(--background);
+}
+
+.site-footer__meta a:hover,
+.site-footer__meta a:focus-visible {
+	color: var(--footer-background);
+	background-image: linear-gradient(var(--background), var(--background));
 }
 
 .site-footer__links {
