@@ -15,3 +15,32 @@ setAccent(initialAccent);
 accentButtons.forEach(button => {
 	button.addEventListener("click", () => setAccent(button.dataset.accent));
 });
+
+document.querySelectorAll("details.service-item").forEach(service => {
+	const summary = service.querySelector(".service-summary");
+	const examples = service.querySelector(".service-examples");
+
+	summary.addEventListener("click", event => {
+		if (!service.open) {
+			return;
+		}
+
+		event.preventDefault();
+		if (service.classList.contains("is-closing")) {
+			return;
+		}
+
+		examples.style.setProperty("--examples-height", `${examples.scrollHeight}px`);
+		service.classList.add("is-closing");
+	});
+
+	examples.addEventListener("animationend", event => {
+		if (event.animationName !== "service-examples-close") {
+			return;
+		}
+
+		service.open = false;
+		service.classList.remove("is-closing");
+		examples.style.removeProperty("--examples-height");
+	});
+});
