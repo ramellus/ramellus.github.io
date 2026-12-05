@@ -52,7 +52,7 @@
 	--footer-background: #0f0326;
 	--text: var(--footer-background);
 	--accent-coral: #e65f5c;
-	--accent-lilac: #7851a1;
+	--accent-lilac: #835eae;
 	--accent-teal: #007f78;
 	--accent: var(--accent-coral);
 	--muted: #625e67;
@@ -466,6 +466,7 @@ strong {
 	gap: 0.45rem;
 	padding: 0.45rem 0.8rem;
 	border: 1px solid var(--background);
+	background-color: var(--accent);
 	background-image: linear-gradient(var(--background), var(--background));
 	background-position: left center;
 	background-repeat: no-repeat;
@@ -484,6 +485,9 @@ strong {
 .services .portfolio-link:focus-visible {
 	background-size: 100% 100%;
 	color: var(--accent);
+}
+
+.services .portfolio-link:focus-visible {
 	outline: 2px solid var(--background);
 	outline-offset: 3px;
 }
@@ -597,10 +601,10 @@ strong {
 
 .clients {
 	display: flex;
-	min-height: 50vh;
+	min-height: 40vh;
 	flex-direction: column;
-	padding-top: 1rem;
-	padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+	padding-top: 2rem;
+	padding-bottom: 1.25rem;
 }
 
 .clients .section-heading {
@@ -648,7 +652,7 @@ strong {
 }
 
 .client-list img.client-logo--large {
-	width: 6rem;
+	width: 8rem;
 	max-height: 4.25rem;
 }
 
