@@ -1,3 +1,11 @@
+@font-face {
+	font-family: "JetBrains Mono";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../assets/jetbrains-mono-latin.woff2") format("woff2");
+}
+
 .portfolio-page {
 	color-scheme: dark;
 }
@@ -42,10 +50,36 @@ body.portfolio-page.light-mode {
 	padding: 0 var(--page-gutter);
 }
 
-.portfolio-wordmark {
+.portfolio-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
 	width: fit-content;
-	font-size: 1.08rem;
+	padding: 0.45rem 0.8rem;
+	border: 1px solid var(--portfolio-text);
+	background-image: linear-gradient(var(--accent), var(--accent));
+	background-position: left center;
+	background-repeat: no-repeat;
+	background-size: 0 100%;
+	color: var(--portfolio-text);
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.68rem;
+	letter-spacing: 0.04em;
 	text-decoration: none;
+	text-transform: uppercase;
+	transition: color 180ms ease, background-size 220ms ease;
+	white-space: nowrap;
+}
+
+.portfolio-page .portfolio-back:hover,
+.portfolio-page .portfolio-back:focus-visible {
+	background-size: 100% 100%;
+	color: var(--portfolio-background);
+}
+
+.portfolio-page .portfolio-back:focus-visible {
+	outline: 2px solid var(--portfolio-text);
+	outline-offset: 3px;
 }
 
 .portfolio-header nav {
@@ -157,6 +191,18 @@ body.portfolio-page.light-mode {
 
 .connection-toggle .legend-line {
 	border-top-color: currentColor;
+}
+
+.connection-toggle .legend-line--type {
+	border-top-color: var(--accent-coral);
+}
+
+.connection-toggle .legend-line--client {
+	border-top-color: var(--accent-teal);
+}
+
+.connection-toggle .legend-line--topic {
+	border-top-color: var(--accent-lilac);
 }
 
 .view-button[aria-pressed="true"],
@@ -296,9 +342,14 @@ body.portfolio-page.light-mode {
 	vector-effect: non-scaling-stroke;
 }
 
+.cluster-label,
+.topic-group-label,
+.timeline-year-label {
+	font-family: "JetBrains Mono", monospace;
+}
+
 .timeline-year-label {
 	fill: var(--accent);
-	font-family: "Valkyrie Small Caps", "Valkyrie", Georgia, serif;
 	font-size: 15px;
 	letter-spacing: 0.04em;
 	text-anchor: middle;
@@ -316,10 +367,9 @@ body.portfolio-page.light-mode {
 	z-index: 1;
 	transform: translateY(-50%);
 	color: var(--accent);
-	font-family: "Valkyrie Small Caps", "Valkyrie", Georgia, serif;
 	font-size: 0.75rem;
 	letter-spacing: 0.04em;
-	text-transform: lowercase;
+	text-transform: uppercase;
 	white-space: nowrap;
 	pointer-events: none;
 }
@@ -351,17 +401,22 @@ body.portfolio-page.light-mode {
 }
 
 .connection:not(.connection--main).connection--highlighted {
-	stroke: var(--accent);
 	opacity: 1;
 }
 
 .connection--type {
+	stroke: var(--accent-coral);
 	stroke-dasharray: 6 5;
 }
 
 .connection--client {
+	stroke: var(--accent-teal);
 	stroke-dasharray: 1 4;
 	stroke-linecap: round;
+}
+
+.connection--topic {
+	stroke: var(--accent-lilac);
 }
 
 .cluster-label {
@@ -369,12 +424,12 @@ body.portfolio-page.light-mode {
 	z-index: 0;
 	transform: translate(-50%, -100%);
 	color: var(--portfolio-text);
-	font-family: "Valkyrie Small Caps", "Valkyrie", Georgia, serif;
 	font-size: 0.75rem;
 	font-weight: 400;
 	letter-spacing: 0.04em;
 	line-height: 1;
 	text-align: center;
+	text-transform: uppercase;
 	white-space: nowrap;
 	pointer-events: none;
 }
@@ -921,42 +976,6 @@ body.portfolio-page.light-mode {
 .portfolio-embed .star {
 	border: 2px solid var(--accent);
 	box-shadow: 0 0 0 2px var(--background);
-}
-
-.portfolio-embed .connection--type {
-	stroke: var(--accent-coral);
-}
-
-.portfolio-embed .connection--client {
-	stroke: var(--accent-teal);
-}
-
-.portfolio-embed .connection--topic {
-	stroke: var(--accent-lilac);
-}
-
-.portfolio-embed .connections .connection--type.connection--highlighted {
-	stroke: var(--accent-coral);
-}
-
-.portfolio-embed .connections .connection--client.connection--highlighted {
-	stroke: var(--accent-teal);
-}
-
-.portfolio-embed .connections .connection--topic.connection--highlighted {
-	stroke: var(--accent-lilac);
-}
-
-.portfolio-embed .legend-line--type {
-	border-top-color: var(--accent-coral);
-}
-
-.portfolio-embed .legend-line--client {
-	border-top-color: var(--accent-teal);
-}
-
-.portfolio-embed .legend-line--topic {
-	border-top-color: var(--accent-lilac);
 }
 
 .portfolio-embed .project-stats-icon {

@@ -3,14 +3,14 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="theme-color" content="#000000">
+		<meta name="theme-color" content="#f5f7dc">
 		<title>Portfolio - Simone Ramello</title>
 		<link rel="stylesheet" href="../style.css">
 		<link rel="stylesheet" href="portfolio.css">
 	</head>
-	<body class="portfolio-page" data-accent-color="coral">
+	<body class="portfolio-page light-mode" data-accent-color="coral">
 		<header class="portfolio-header">
-			<a class="portfolio-wordmark" href="../index.html">Simone Ramello</a>
+		<a class="portfolio-back" href="../index.html#services"><span aria-hidden="true">←</span> Back</a>
 			<nav aria-label="Portfolio visualizations">
 				<button class="view-button" type="button" data-view="type" aria-pressed="true"><span>type</span></button>
 				<button class="view-button" type="button" data-view="topic" aria-pressed="false"><span>topic</span></button>
@@ -42,12 +42,12 @@
 			</div>
 		</main>
 
-		<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode">
-			<svg class="theme-icon theme-icon--sun" aria-hidden="true" viewBox="0 0 24 24">
+		<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+			<svg class="theme-icon theme-icon--sun" aria-hidden="true" viewBox="0 0 24 24" hidden>
 				<circle cx="12" cy="12" r="4"></circle>
 				<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
 			</svg>
-			<svg class="theme-icon theme-icon--moon" aria-hidden="true" viewBox="0 0 24 24" hidden>
+			<svg class="theme-icon theme-icon--moon" aria-hidden="true" viewBox="0 0 24 24">
 				<path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"></path>
 			</svg>
 		</button>

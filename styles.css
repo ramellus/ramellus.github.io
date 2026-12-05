@@ -456,8 +456,36 @@ strong {
 }
 
 .services .section-heading {
-	display: block;
+	align-items: center;
 	border-bottom: 0;
+}
+
+.services .portfolio-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	padding: 0.45rem 0.8rem;
+	border: 1px solid var(--background);
+	background-image: linear-gradient(var(--background), var(--background));
+	background-position: left center;
+	background-repeat: no-repeat;
+	background-size: 0 100%;
+	color: var(--background);
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.68rem;
+	letter-spacing: 0.04em;
+	text-decoration: none;
+	text-transform: uppercase;
+	transition: color 180ms ease, background-size 220ms ease;
+	white-space: nowrap;
+}
+
+.services .portfolio-link:hover,
+.services .portfolio-link:focus-visible {
+	background-size: 100% 100%;
+	color: var(--accent);
+	outline: 2px solid var(--background);
+	outline-offset: 3px;
 }
 
 .clients .section-heading h2 {

@@ -277,7 +277,7 @@ const allProjects = [
 		topics: ["climate"],
 		description: "",
 		image: "arcadia.png",
-		url: "",
+		url: "https://zenodo.org/records/24473335",
 	},
 	{
 		name: "Sketchnote for TRANSCEND",
@@ -940,8 +940,9 @@ function placeProjects() {
 		const row = Math.floor(groupIndex / columns);
 		const cellWidth = 1000 / columns;
 		const cellHeight = contentHeight / rows;
+		const horizontalShift = !isEmbeddedConstellation && view === "type" && label === "writing" ? 50 : 0;
 		const gridCenter = {
-			x: cellWidth * (column + 0.5),
+			x: cellWidth * (column + 0.5) + horizontalShift,
 			y: verticalGutter + cellHeight * (row + 0.5) - verticalShift,
 		};
 		const center = isEmbeddedConstellation
