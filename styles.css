@@ -1143,14 +1143,26 @@ strong {
 	}
 
 	.service-examples {
-		grid-auto-columns: min(80vw, 20rem);
-		justify-content: start;
-		overflow-x: auto;
-		scroll-snap-type: x mandatory;
+		grid-auto-flow: row;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1rem;
 	}
 
 	.service-examples .project-card {
-		scroll-snap-align: center;
+		display: grid;
+		width: 100%;
+		grid-template-columns: minmax(4rem, 5rem) minmax(0, 1fr);
+		align-items: start;
+		justify-self: stretch;
+		gap: 0.85rem;
+	}
+
+	.service-examples .project-card__image {
+		aspect-ratio: 1;
+	}
+
+	.service-examples .project-card__copy {
+		padding-top: 0;
 	}
 
 	.sidebar-about .about-layout {
