@@ -987,7 +987,28 @@ strong {
 
 @media (max-width: 900px) {
 	body {
-		display: block;
+		display: flex;
+		flex-direction: column;
+	}
+
+	main {
+		display: contents;
+	}
+
+	main > .intro {
+		order: 1;
+	}
+
+	.site-sidebar {
+		order: 2;
+	}
+
+	main > :not(.intro) {
+		order: 3;
+	}
+
+	.site-footer {
+		order: 4;
 	}
 
 	.site-sidebar {
