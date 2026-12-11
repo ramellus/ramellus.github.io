@@ -44,3 +44,28 @@ document.querySelectorAll("details.service-item").forEach(service => {
 		examples.style.removeProperty("--examples-height");
 	});
 });
+
+const trainingDetail = document.querySelector("#training-detail");
+if (trainingDetail) {
+	const main = trainingDetail.closest("main");
+	const trainingService = document.querySelector("#training-service");
+	const trainingTitle = document.querySelector("#training-detail-title");
+	const homePageTitle = document.title;
+
+	function updateMainView() {
+		const showTrainingDetail = window.location.hash === "#training";
+		main.dataset.page = showTrainingDetail ? "training" : "home";
+		trainingDetail.hidden = !showTrainingDetail;
+		document.title = showTrainingDetail ? `${trainingTitle.textContent} · Simone Ramello` : homePageTitle;
+
+		if (showTrainingDetail) {
+			window.scrollTo({ top: 0, behavior: "instant" });
+			trainingTitle.focus({ preventScroll: true });
+		} else if (window.location.hash === "#services") {
+			trainingService.open = true;
+		}
+	}
+
+	updateMainView();
+	window.addEventListener("hashchange", updateMainView);
+}

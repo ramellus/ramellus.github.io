@@ -144,7 +144,7 @@
 							</article>
 						</div>
 					</details>
-					<details class="service-item">
+					<details class="service-item" id="training-service">
 						<summary class="service-summary">
 							<svg class="service-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true" focusable="false"><path fill="currentColor" d="M216 40H40a16 16 0 0 0-16 16v144a16 16 0 0 0 16 16h13.39a8 8 0 0 0 7.23-4.57a48 48 0 0 1 86.76 0a8 8 0 0 0 7.23 4.57H216a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16M104 168a32 32 0 1 1 32-32a32 32 0 0 1-32 32m112 32h-56.57a64 64 0 0 0-13.16-16H192a8 8 0 0 0 8-8V80a8 8 0 0 0-8-8H64a8 8 0 0 0-8 8v96a8 8 0 0 0 6 7.75A63.7 63.7 0 0 0 48.57 200H40V56h176Z"/></svg>
 							<span class="service-summary__copy">
@@ -155,8 +155,8 @@
 						</summary>
 						<div class="service-examples">
 							<article class="project-card">
-								<div class="project-card__image"><img src="training1.jpeg" alt="Simone leading a storytelling workshop for mathematicians" width="1034" height="760" loading="lazy" decoding="async"></div>
-								<div class="project-card__copy"><p class="project-meta">Mathematics Münster</p><h3>Storytelling for the working mathematician</h3><p>A workshop for early-career mathematicians on science communication and applying narrative techniques to research.</p></div>
+								<a class="project-card__image" href="#training" aria-label="Read about Storytelling for the working mathematician"><img src="training1.jpeg" alt="Simone leading a storytelling workshop for mathematicians" width="1034" height="760" loading="lazy" decoding="async"></a>
+								<div class="project-card__copy"><p class="project-meta">Mathematics Münster</p><h3><a href="#training">Storytelling for the working mathematician <span aria-hidden="true">→</span></a></h3><p>A workshop for early-career mathematicians on science communication and applying narrative techniques to research.</p></div>
 							</article>
 							<article class="project-card">
 								<a class="project-card__image" href="https://collettivo-ottavia.it" target="_blank" rel="noopener noreferrer" aria-label="Visit Collettivo Ottavia"><img src="Ottavia/Drawing%204.jpg" alt="Illustration for Ottavia: i dati intorno a noi" loading="lazy" decoding="async"></a>
@@ -181,6 +181,53 @@
 					<li><a href="https://www.ictp.it" aria-label="ICTP website"><img class="client-logo--dark" src="assets/client-logos/ictp.png" alt="" loading="lazy" decoding="async"></a></li>
 					<li><a href="https://www.uni-muenster.de/MathematicsMuenster/" aria-label="Mathematics Münster website"><img src="assets/client-logos/mathematics-muenster.svg" alt="" loading="lazy" decoding="async"></a></li>
 				</ul>
+			</section>
+
+			<section class="training-detail" id="training-detail" aria-labelledby="training-detail-title" hidden>
+				<div class="training-detail__topbar">
+					<a class="training-back" href="#services"><span aria-hidden="true">←</span> Back</a>
+				</div>
+				<figure class="training-detail__hero">
+					<img src="training1.jpeg" alt="Simone leading a storytelling workshop for mathematicians" width="1034" height="760">
+				</figure>
+				<div class="training-detail__content">
+					<h1 id="training-detail-title" tabindex="-1">Storytelling for the working mathematician</h1>
+					<dl class="training-detail__facts">
+						<div>
+							<dt>Duration</dt>
+							<dd>3 hours</dd>
+						</div>
+						<div>
+							<dt>Target</dt>
+							<dd>Early-career researchers</dd>
+						</div>
+					</dl>
+					<div class="training-detail__body">
+						<p>How can we use stories to communicate mathematics? How do we change the public perception of the subject and tackle common misconceptions? In this experimental workshop, we will walk through the basics of science communication and the central ideas of storytelling - the science of crafting stories and narratives.</p>
+						<p>We will learn how to identify the fundamental parts of a story, its workings, and how it helps negotiate a message with the audience. We will then see how storytelling can be used in the communication of scientific research, and mathematics in particular: abstract ideas can be turned into accessible stories when we rely on the right metaphors and images.</p>
+						<p>This will be the first run of an interactive, hands-on workshop tailored for doctoral researchers in quantitative subjects. At the end of the activities, doctoral researchers will have developed concrete new tools to communicate their research effectively, be it in front of an audience or at family dinners.</p>
+					</div>
+					<section class="clients training-detail__section" aria-labelledby="training-previous-title">
+						<div class="section-heading">
+							<h2 id="training-previous-title">Previously run at</h2>
+						</div>
+						<ul class="client-list">
+							<li><a href="https://www.uni-muenster.de/MathematicsMuenster/" aria-label="Mathematics Münster website"><img src="assets/client-logos/mathematics-muenster.svg" alt="" loading="lazy" decoding="async"></a></li>
+						</ul>
+					</section>
+					<section class="clients training-detail__section training-detail__section--quote" aria-labelledby="training-testimonial-title">
+						<div class="section-heading">
+							<h2 id="training-testimonial-title">What participants say</h2>
+						</div>
+						<figure class="training-detail__quote">
+							<blockquote><p>Simone really is a great workshop host, because he combines and conveys a sense of ease and humour with solid knowledge and experience so well!</p></blockquote>
+							<figcaption>
+								<span>Victoria Liesche</span>
+								<span>Mathematics Münster</span>
+							</figcaption>
+						</figure>
+					</section>
+				</div>
 			</section>
 
 		</main>
