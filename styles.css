@@ -157,8 +157,7 @@ strong {
 	transform: translateY(0);
 }
 
-.site-header,
-.site-footer {
+.site-header {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -169,8 +168,8 @@ strong {
 }
 
 .site-footer {
-	display: block;
 	width: min(100%, var(--content-width));
+	margin-inline: auto;
 	padding: 0;
 }
 
@@ -444,7 +443,8 @@ strong {
 }
 
 .section-heading h2,
-.contact h2 {
+.contact h2,
+.newsletter__title-row h2 {
 	margin-bottom: 0;
 	font-size: clamp(1.9rem, 3.2vw, 2.8rem);
 	letter-spacing: -0.035em;
@@ -455,12 +455,164 @@ strong {
 	color: var(--accent);
 }
 
+.newsletter {
+	position: relative;
+	isolation: isolate;
+	width: min(100%, var(--content-width));
+	margin-inline: auto;
+	padding: clamp(3rem, 5.5vw, 5.5rem) var(--gutter);
+	border-block: 1px solid var(--text);
+	background-color: var(--background);
+	color: var(--text);
+}
+
+.newsletter__background {
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.newsletter__inner {
+	display: grid;
+	width: min(100%, 68rem);
+	grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(2rem, 6vw, 5rem);
+	margin-inline: auto;
+}
+
+.newsletter__logo {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.newsletter__title-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+}
+
+.newsletter__title-row h2 {
+	margin: 0;
+}
+
+.newsletter__title-row h2 em {
+	color: var(--text);
+}
+
+.newsletter__description {
+	max-width: 46rem;
+	margin: 1rem 0 0;
+	font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+	line-height: 1.5;
+}
+
+.newsletter__episodes {
+	margin-top: 1.5rem;
+	border-block: 1px solid color-mix(in srgb, var(--text) 45%, transparent);
+}
+
+.newsletter__episodes summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.8rem 0;
+	cursor: pointer;
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.78rem;
+	letter-spacing: 0.04em;
+	list-style: none;
+	text-transform: uppercase;
+}
+
+.newsletter__episodes summary::-webkit-details-marker {
+	display: none;
+}
+
+.newsletter__episodes summary:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+
+.newsletter__episode-count {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+	color: var(--text);
+}
+
+.newsletter__toggle {
+	color: var(--text);
+	font-size: 1.2rem;
+	line-height: 1;
+	transition: transform 160ms ease;
+}
+
+.newsletter__toggle::before {
+	content: "+";
+}
+
+.newsletter__episodes[open] .newsletter__toggle {
+	transform: rotate(45deg);
+}
+
+.newsletter__episode-list {
+	padding: 1rem 0 1.25rem;
+	border-top: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.newsletter__episodes[open] .newsletter__episode-list {
+	animation: service-examples-open 420ms ease-out both;
+}
+
+.newsletter__episode-list article {
+	max-width: 42rem;
+}
+
+.newsletter__episode-meta {
+	margin: 0 0 0.25rem;
+	color: var(--text);
+	font-family: "JetBrains Mono", monospace;
+	font-size: 0.7rem;
+	letter-spacing: 0.04em;
+}
+
+.newsletter__episode-list h3 {
+	margin: 0 0 0.35rem;
+	font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+.newsletter__episode-list h3 a {
+	text-decoration-color: var(--accent);
+}
+
+.newsletter__episode-list h3 a:hover,
+.newsletter__episode-list h3 a:focus-visible {
+	color: var(--text);
+	background-size: 0 100%;
+}
+
+.newsletter__episode-list article > p:last-child {
+	margin: 0;
+	color: var(--text);
+	font-size: 0.95rem;
+}
+
 .services .section-heading {
 	align-items: center;
 	border-bottom: 0;
 }
 
-.services .portfolio-link {
+.services .portfolio-link,
+.newsletter .portfolio-link {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.45rem;
@@ -482,14 +634,28 @@ strong {
 }
 
 .services .portfolio-link:hover,
-.services .portfolio-link:focus-visible {
+.services .portfolio-link:focus-visible,
+.newsletter .portfolio-link:hover,
+.newsletter .portfolio-link:focus-visible {
 	background-size: 100% 100%;
 	color: var(--accent);
 }
 
-.services .portfolio-link:focus-visible {
+.services .portfolio-link:focus-visible,
+.newsletter .portfolio-link:focus-visible {
 	outline: 2px solid var(--background);
 	outline-offset: 3px;
+}
+
+.newsletter .portfolio-link {
+	border-color: var(--text);
+	background-color: transparent;
+	color: var(--text);
+}
+
+.newsletter .portfolio-link:hover,
+.newsletter .portfolio-link:focus-visible {
+	color: var(--text);
 }
 
 .clients .section-heading h2 {
@@ -499,14 +665,6 @@ strong {
 	letter-spacing: 0.08em;
 	line-height: 1.5;
 	text-transform: uppercase;
-}
-
-.project-grid {
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	align-items: start;
-	row-gap: 1rem;
-	column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
 }
 
 .project-card {
@@ -1171,10 +1329,6 @@ main[data-page="training"] > .training-detail {
 }
 
 @media (max-width: 900px) {
-	.project-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
 	.client-list {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
@@ -1183,9 +1337,7 @@ main[data-page="training"] > .training-detail {
 		grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.75fr);
 		gap: 2rem;
 	}
-}
 
-@media (max-width: 900px) {
 	body {
 		display: flex;
 		flex-direction: column;
@@ -1292,11 +1444,6 @@ main[data-page="training"] > .training-detail {
 }
 
 @media (max-width: 760px) {
-	.site-header {
-		grid-template-columns: 1fr;
-		gap: 0.5rem;
-	}
-
 	.site-nav {
 		gap: 0.45rem 1rem;
 	}
@@ -1305,6 +1452,14 @@ main[data-page="training"] > .training-detail {
 		gap: 1rem;
 	}
 
+	.newsletter__inner {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
+	}
+
+	.newsletter__logo {
+		width: min(100%, 12rem);
+	}
 }
 
 @media (max-width: 540px) {
@@ -1330,13 +1485,14 @@ main[data-page="training"] > .training-detail {
 		max-width: 30rem;
 	}
 
-	.section {
-		padding-block: 3.5rem;
+	.newsletter__title-row {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: 1rem;
 	}
 
-	.project-grid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1rem;
+	.section {
+		padding-block: 3.5rem;
 	}
 
 	.project-card__image {
@@ -1415,29 +1571,10 @@ main[data-page="training"] > .training-detail {
 		font-size: 0.86rem;
 	}
 
-	.about-layout {
-		grid-template-columns: 1fr;
-	}
-
-	.about-copy,
-	.about-image {
-		grid-column: 1;
-		grid-row: auto;
-	}
-
-	.about-image {
-		width: min(100%, 22rem);
-		max-height: 25rem;
-	}
-
 	.contact {
 		align-items: flex-start;
 		flex-direction: column;
 		gap: 0.75rem;
-	}
-
-	.site-footer {
-		display: block;
 	}
 
 	.site-footer__meta {

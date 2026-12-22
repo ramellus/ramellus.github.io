@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="theme-color" content="#f5f7dc">
+		<title>Portfolio - Simone Ramello</title>
+		<link rel="stylesheet" href="../style.css">
+		<link rel="stylesheet" href="portfolio.css">
+	</head>
+	<body class="portfolio-page light-mode" data-accent-color="coral">
+		<header class="portfolio-header">
+		<a class="portfolio-back" href="../index.html#services"><span aria-hidden="true">←</span> Back</a>
+			<nav aria-label="Portfolio visualizations">
+				<button class="view-button" type="button" data-view="type" aria-pressed="true"><span>type</span></button>
+				<button class="view-button" type="button" data-view="topic" aria-pressed="false"><span>topic</span></button>
+				<button class="view-button" type="button" data-view="timeline" aria-pressed="false"><span>timeline</span></button>
+				<div class="connection-toggles" role="group" aria-label="Show connections by">
+					<span class="connection-toggle-label">show connections by:</span>
+					<button class="connection-toggle" type="button" data-connection-toggle="type" aria-pressed="true"><i class="legend-line legend-line--type"></i><span>type</span></button>
+					<button class="connection-toggle" type="button" data-connection-toggle="client" aria-pressed="false"><i class="legend-line legend-line--client"></i><span>client</span></button>
+					<button class="connection-toggle" type="button" data-connection-toggle="topic" aria-pressed="false"><i class="legend-line legend-line--topic"></i><span>topic</span></button>
+				</div>
+				<div class="accent-picker" role="group" aria-label="Accent colour">
+					<button class="accent-picker__button" type="button" data-accent="coral" aria-label="Use coral accent" aria-pressed="true" title="Coral"></button>
+					<button class="accent-picker__button" type="button" data-accent="lilac" aria-label="Use lilac-purple accent" aria-pressed="false" title="Lilac-purple"></button>
+					<button class="accent-picker__button" type="button" data-accent="teal" aria-label="Use teal accent" aria-pressed="false" title="Teal"></button>
+				</div>
+			</nav>
+		</header>
+
+		<main class="constellation-main">
+			<div class="constellation-shell">
+				<svg class="connections" id="connections" aria-hidden="true" viewBox="0 0 1000 700" preserveAspectRatio="none"></svg>
+				<svg class="timeline-axis" id="timeline-axis" aria-hidden="true" viewBox="0 0 1000 700" preserveAspectRatio="none"></svg>
+				<svg class="topic-treemap" id="topic-treemap" role="group" aria-label="Projects grouped by topic" viewBox="0 0 1000 700" preserveAspectRatio="none"></svg>
+				<div class="constellation" id="constellation" aria-label="Project constellation">
+					<div class="treemap-project-stars" id="treemap-project-stars" role="group" aria-label="Projects within topic groups"></div>
+				</div>
+				<div class="star-tooltip" id="star-tooltip" role="status" hidden></div>
+				<aside class="project-stats" id="project-stats" aria-label="Project counts by year"></aside>
+			</div>
+		</main>
+
+		<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+			<svg class="theme-icon theme-icon--sun" aria-hidden="true" viewBox="0 0 24 24" hidden>
+				<circle cx="12" cy="12" r="4"></circle>
+				<path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+			</svg>
+			<svg class="theme-icon theme-icon--moon" aria-hidden="true" viewBox="0 0 24 24">
+				<path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"></path>
+			</svg>
+		</button>
+
+		<section class="project-cards mobile-project-cards" id="mobile-project-cards" aria-label="Projects"></section>
+
+		<dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+			<button class="dialog-close" type="button" aria-label="Close project details">×</button>
+			<div class="dialog-content" id="dialog-content"></div>
+		</dialog>
+
+		<script src="../accent.js" defer></script>
+		<script src="portfolio.js" defer></script>
+	</body>
+</html>

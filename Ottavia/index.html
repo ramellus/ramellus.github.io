@@ -5,7 +5,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="theme-color" content="#F0EDE5">
 		<meta name="description" content="Collettivo Ottavia: un po' collettivo, un po' laboratorio urbano.">
-		<title>Collettivo Ottavia</title>
+		<title>Collettivo Ottavia — Laboratorio urbano</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Asap+Sharp:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,63 +13,79 @@
 	</head>
 	<body>
 		<header class="site-header">
-			<a class="brand" href="#home" data-page-link aria-label="Collettivo Ottavia">
-				<img src="logo.png" alt="Collettivo Ottavia">
+			<a class="brand" href="#home" aria-label="Collettivo Ottavia, torna all'inizio">
+				<img src="logo.png" alt="">
+				<span>Collettivo<br>Ottavia</span>
 			</a>
 			<nav class="site-nav" aria-label="Navigazione principale">
-				<a href="#home" data-page-link>
-					<svg class="nav-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2z"/></svg>
-					<span>Home</span>
-				</a>
-				<a href="#chi-siamo" data-page-link>
-					<svg class="nav-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2z"/></svg>
-					<span>Chi</span>
-				</a>
-				<a href="#cosa-facciamo" data-page-link>
-					<svg class="nav-pin" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2z"/></svg>
-					<span>Cosa</span>
-				</a>
+				<a href="#chi-siamo"><span>01</span> Chi siamo</a>
+				<a href="#cosa-facciamo"><span>02</span> Cosa facciamo</a>
 			</nav>
+			<a class="contact-link" href="mailto:info@collettivo-ottavia.it">Scrivici <span aria-hidden="true">↗</span></a>
 		</header>
 
 		<main>
-			<section class="page hero" id="home" data-page="home" aria-labelledby="home-title">
+			<section class="hero" id="home" aria-labelledby="home-title">
 				<div class="hero-copy">
-					<h1 id="home-title">Collettivo<br>Ottavia</h1>
-					<p>Un po' collettivo, un po' laboratorio urbano.</p>
+					<p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Un collettivo, in movimento</p>
+					<h1 id="home-title">Un po'<br>collettivo,<br><em>un po'</em> laboratorio<br>urbano<span class="period">.</span></h1>
+					<div class="hero-bottom">
+						<p>Idee, dati e storie si incontrano.<br>Facciamo spazio a nuove domande.</p>
+						<a class="round-link" href="#chi-siamo" aria-label="Scopri chi siamo"><span aria-hidden="true">↓</span></a>
+					</div>
 				</div>
-				<div class="hero-art">
-					<img src="logo.png" alt="Collettivo Ottavia">
+				<div class="hero-art" aria-label="Logo del Collettivo Ottavia">
+					<div class="orbit orbit--one"></div>
+					<div class="orbit orbit--two"></div>
+					<div class="hero-mark"><img src="logo.png" alt="Collettivo Ottavia"></div>
+					<span class="art-caption">Torino&nbsp; · &nbsp;Trieste<br>Italia</span>
+					<span class="art-index">CO — 01</span>
 				</div>
+				<div class="hero-side-note" aria-hidden="true">Ricerca <span>×</span> immaginazione</div>
 			</section>
 
-			<section class="page about" id="chi-siamo" data-page="chi-siamo" aria-labelledby="members-title" hidden>
-				<div class="section-inner">
-					<h2 id="members-title">Chi siamo</h2>
+			<section class="about section-wrap" id="chi-siamo" aria-labelledby="members-title">
+				<div class="section-rail">
+					<span class="section-number">01 / 02</span>
+					<span class="rail-line" aria-hidden="true"></span>
+					<span class="rail-label">Il collettivo</span>
+				</div>
+				<div class="section-content">
+					<header class="section-intro">
+						<p class="eyebrow">Persone, competenze, punti di vista</p>
+						<h2 id="members-title">Due sguardi,<br><em>un dialogo.</em></h2>
+						<p class="section-lede">Un po' collettivo, un po' laboratorio urbano.</p>
+					</header>
 					<div class="people-grid">
 						<article class="person">
-							<img src="https://qbio.di.unito.it/wp-content/uploads/2023/01/cropped-107016-Daniela-Volpatto-e1675262317701.jpeg" alt="Ritratto di Daniela Volpatto." loading="lazy">
+							<div class="portrait portrait--daniela">
+								<img src="https://qbio.di.unito.it/wp-content/uploads/2023/01/cropped-107016-Daniela-Volpatto-e1675262317701.jpeg" alt="Ritratto di Daniela Volpatto." loading="lazy">
+								<span class="portrait-number">01</span>
+							</div>
 							<div class="person-details">
 								<div>
 									<h3>Daniela Volpatto</h3>
-									<p>Post-doc in bioinformatica, Università degli Studi di Torino</p>
+									<p>Post-doc in bioinformatica,<br>Università degli Studi di Torino</p>
 								</div>
 								<div class="person-links">
-									<a href="mailto:info@collettivo-ottavia.it" aria-label="Scrivi a Daniela Volpatto"><span aria-hidden="true">@</span></a>
-									<a href="https://qbio.di.unito.it/team/daniela-volpatto/" target="_blank" rel="noopener noreferrer" aria-label="Visita la pagina di Daniela Volpatto"><span aria-hidden="true">↗</span></a>
+									<a href="mailto:info@collettivo-ottavia.it" aria-label="Scrivi a Daniela Volpatto">Email <span aria-hidden="true">↗</span></a>
+									<a href="https://qbio.di.unito.it/team/daniela-volpatto/" target="_blank" rel="noopener noreferrer" aria-label="Visita la pagina di Daniela Volpatto">Profilo <span aria-hidden="true">↗</span></a>
 								</div>
 							</div>
 						</article>
 						<article class="person">
-							<img src="https://qbio.di.unito.it/wp-content/uploads/2026/09/88390E3B-4EA9-4B90-A8E0-142D3526B1AD-edited.jpeg" alt="Ritratto di Simone Ramello." loading="lazy">
+							<div class="portrait portrait--simone">
+								<img src="https://qbio.di.unito.it/wp-content/uploads/2026/09/88390E3B-4EA9-4B90-A8E0-142D3526B1AD-edited.jpeg" alt="Ritratto di Simone Ramello." loading="lazy">
+								<span class="portrait-number">02</span>
+							</div>
 							<div class="person-details">
 								<div>
 									<h3>Simone Ramello</h3>
 									<p>Comunicatore scientifico, <i>visual storyteller</i>, matematico</p>
 								</div>
 								<div class="person-links">
-									<a href="mailto:info@collettivo-ottavia.it" aria-label="Scrivi a Simone Ramello"><span aria-hidden="true">@</span></a>
-									<a href="https://simoneramello.it" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito di Simone Ramello"><span aria-hidden="true">↗</span></a>
+									<a href="mailto:info@collettivo-ottavia.it" aria-label="Scrivi a Simone Ramello">Email <span aria-hidden="true">↗</span></a>
+									<a href="https://simoneramello.it" target="_blank" rel="noopener noreferrer" aria-label="Visita il sito di Simone Ramello">Profilo <span aria-hidden="true">↗</span></a>
 								</div>
 							</div>
 						</article>
@@ -77,162 +93,46 @@
 				</div>
 			</section>
 
-			<section class="page work" id="cosa-facciamo" data-page="cosa-facciamo" aria-labelledby="projects-title" hidden>
-				<div class="section-inner">
-					<h2 id="projects-title">Cosa facciamo</h2>
-					<div class="portfolio-grid">
+			<section class="work" id="cosa-facciamo" aria-labelledby="projects-title">
+				<div class="section-wrap work-wrap">
+					<div class="section-rail section-rail--light">
+						<span class="section-number">02 / 02</span>
+						<span class="rail-line" aria-hidden="true"></span>
+						<span class="rail-label">Un progetto</span>
+					</div>
+					<div class="section-content">
+						<header class="work-heading">
+							<p class="eyebrow">Dati, modelli, società</p>
+							<h2 id="projects-title">Cosa<br><em>facciamo.</em></h2>
+							<span class="work-date">2025—2026</span>
+						</header>
 						<article class="project">
-							<a class="project-art" href="Drawing%204.jpg" target="_blank" rel="noopener noreferrer" aria-label="Apri il poster I dati intorno a noi a dimensione originale">
-								<img src="Drawing%204.jpg" alt="Tavola illustrata del progetto I dati intorno a noi." loading="lazy">
-							</a>
+							<div class="project-art">
+								<a href="Drawing%204.jpg" target="_blank" rel="noopener noreferrer" aria-label="Apri il poster I dati intorno a noi a dimensione originale">
+									<img src="Drawing%204.jpg" alt="Tavola illustrata del progetto I dati intorno a noi." loading="lazy">
+									<span class="image-zoom" aria-hidden="true">↗</span>
+								</a>
+								<p class="image-caption">Una scuola, tante domande&nbsp; · &nbsp;Trieste, 2025–26</p>
+							</div>
 							<div class="project-copy">
-								<p class="project-year">2025—2026</p>
-								<h3>I dati intorno a noi</h3>
-								<p>Un percorso di avvicinamento al dato e alla statistica per scuole superiori.</p>
-								<details class="project-details">
-									<summary>More details</summary>
-									<div>
-										<p>Il progetto introduce nozioni di base di statistica e analisi dati, accompagnandole con riflessioni sul rapporto fra dati, modelli e società e con un marcato aspetto visivo e artistico. Nell'anno scolastico 2025-2026, il progetto è stato finanziato congiuntamente dalla SISSA e dal Comune di Trieste e ha coinvolto due classi quarte del Liceo Artistico Statale Nordio di Trieste.</p>
-										<p>Il progetto è stato presentato in un poster alla conferenza <a href="https://cmsc2026.github.io/" target="_blank" rel="noopener noreferrer">Creative Mathematical Sciences Communication 2026</a>.</p>
-									</div>
-								</details>
+								<p class="eyebrow project-kicker">Educazione · visualizzazione · statistica</p>
+								<h3>I dati<br>intorno a noi<span class="period">.</span></h3>
+								<p>Un percorso di avvicinamento al dato e alla statistica per scuole superiori. Il progetto introduce nozioni di base di statistica e analisi dati, accompagnandole con riflessioni sul rapporto fra dati, modelli e società e con un marcato aspetto visivo e artistico.</p>
+								<p>Nell'anno scolastico 2025-2026, il progetto è stato finanziato congiuntamente dalla SISSA e dal Comune di Trieste e ha coinvolto due classi quarte del Liceo Artistico Statale Nordio di Trieste.</p>
+								<div class="project-footer">
+									<p>Presentato alla conferenza<br><a href="https://cmsc2026.github.io/" target="_blank" rel="noopener noreferrer">Creative Mathematical Sciences Communication 2026 <span aria-hidden="true">↗</span></a></p>
+									<a class="project-visit" href="https://ottavia.carrd.co/" target="_blank" rel="noopener noreferrer">Visita il progetto <span aria-hidden="true">↗</span></a>
+								</div>
 							</div>
 						</article>
 					</div>
 				</div>
-				<footer class="site-footer">© 2026 Collettivo Ottavia</footer>
+				<footer class="site-footer">
+					<a class="footer-brand" href="#home">Collettivo Ottavia <span aria-hidden="true">↑</span></a>
+					<a href="mailto:info@collettivo-ottavia.it">info@collettivo-ottavia.it</a>
+					<p>© 2026 Collettivo Ottavia</p>
+				</footer>
 			</section>
 		</main>
-		<script>
-			const pages = [...document.querySelectorAll("[data-page]")];
-			const pageLinks = [...document.querySelectorAll("[data-page-link]")];
-			const navigationLinks = [...document.querySelectorAll(".site-nav [data-page-link]")];
-			let activePage = null;
-
-			function showPage(animate = false) {
-				const requestedPage = location.hash.slice(1);
-				const currentPage = pages.some(page => page.dataset.page === requestedPage) ? requestedPage : "home";
-				const changed = activePage !== currentPage;
-
-				for (const page of pages) {
-					page.hidden = page.dataset.page !== currentPage;
-				}
-
-				const currentView = pages.find(page => page.dataset.page === currentPage);
-				if (animate && changed && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-					currentView.animate(
-						[{ opacity: 0, transform: "translateY(0.75rem)" }, { opacity: 1, transform: "translateY(0)" }],
-						{ duration: 300, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" }
-					);
-				}
-
-				for (const link of navigationLinks) {
-					if (link.hash === `#${currentPage}`) {
-						link.setAttribute("aria-current", "page");
-					} else {
-						link.removeAttribute("aria-current");
-					}
-				}
-
-				activePage = currentPage;
-			}
-
-			for (const link of pageLinks) {
-				link.addEventListener("click", event => {
-					event.preventDefault();
-					const currentPage = pages.find(page => !page.hidden)?.dataset.page;
-					const changed = currentPage !== link.hash.slice(1);
-					if (location.hash !== link.hash) {
-						history.pushState(null, "", link.hash);
-					}
-					showPage(changed);
-					window.scrollTo(0, 0);
-				});
-			}
-
-			for (const details of document.querySelectorAll(".project-details")) {
-				const summary = details.querySelector("summary");
-				const panel = details.querySelector(":scope > div");
-				const poster = details.closest(".project").querySelector(".project-art");
-				const posterImage = poster.querySelector("img");
-				let isAnimating = false;
-				let isOpening = false;
-
-				panel.addEventListener("transitionend", event => {
-					if (!isAnimating || event.target !== panel || event.propertyName !== "height") {
-						return;
-					}
-
-					isAnimating = false;
-					if (isOpening) {
-						panel.style.height = "auto";
-						poster.style.visibility = "hidden";
-					} else {
-						details.open = false;
-						panel.style.removeProperty("height");
-						poster.style.removeProperty("height");
-						posterImage.style.removeProperty("height");
-						poster.style.removeProperty("visibility");
-						poster.inert = false;
-					}
-				});
-
-				summary.addEventListener("click", event => {
-					event.preventDefault();
-					if (isAnimating) {
-						return;
-					}
-
-					isOpening = !details.open;
-					const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-					if (reducedMotion) {
-						poster.inert = isOpening;
-						poster.style.visibility = isOpening ? "hidden" : "";
-						if (isOpening) {
-							const posterHeight = poster.getBoundingClientRect().height;
-							poster.style.height = "0px";
-							posterImage.style.height = `${posterHeight}px`;
-						} else {
-							poster.style.removeProperty("height");
-							posterImage.style.removeProperty("height");
-						}
-						details.open = isOpening;
-						return;
-					}
-
-					isAnimating = true;
-					// Keep the poster crop intact while its clipped link collapses.
-					if (isOpening) {
-						poster.inert = true;
-						const posterHeight = poster.getBoundingClientRect().height;
-						poster.style.height = `${posterHeight}px`;
-						posterImage.style.height = `${posterHeight}px`;
-						panel.style.height = "0px";
-						details.open = true;
-						const panelHeight = panel.scrollHeight;
-						void panel.offsetHeight;
-						requestAnimationFrame(() => {
-							poster.style.height = "0px";
-							panel.style.height = `${panelHeight}px`;
-						});
-					} else {
-						poster.style.visibility = "visible";
-						const panelHeight = panel.getBoundingClientRect().height;
-						const posterHeight = poster.getBoundingClientRect().width * 9 / 16;
-						panel.style.height = `${panelHeight}px`;
-						poster.style.height = "0px";
-						posterImage.style.height = `${posterHeight}px`;
-						void panel.offsetHeight;
-						requestAnimationFrame(() => {
-							poster.style.height = `${posterHeight}px`;
-							panel.style.height = "0px";
-						});
-					}
-				});
-			}
-
-			window.addEventListener("popstate", () => showPage(true));
-			showPage();
-		</script>
 	</body>
 </html>

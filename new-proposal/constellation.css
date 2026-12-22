@@ -1,0 +1,720 @@
+.project-constellation {
+	--pc-night: var(--background);
+	--pc-paper: var(--text);
+	--pc-soft: var(--muted);
+	--pc-faint: var(--rule);
+	--pc-coral: var(--accent);
+	--pc-violet: var(--accent-lilac);
+	--pc-mint: var(--accent-teal);
+	--pc-gold: var(--accent-coral);
+	width: min(100%, var(--content-width));
+	margin: 0 auto;
+	padding: clamp(2rem, 4vw, 3rem) var(--page-gutter);
+	border-block: 1px solid var(--rule);
+	color: var(--text);
+}
+
+.project-constellation p {
+	color: inherit;
+}
+
+.project-constellation__intro {
+	margin-bottom: 2rem;
+}
+
+.project-constellation__eyebrow {
+	margin: 0 0 0.85rem;
+	color: var(--pc-mint) !important;
+	font-family: "Valkyrie Small Caps", "Valkyrie", serif;
+	font-size: 0.75rem !important;
+	text-transform: lowercase;
+}
+
+.project-constellation__intro h2 {
+	max-width: 72rem;
+	margin: 0 auto 1.5rem;
+}
+
+.project-constellation__title {
+	margin: 0;
+	font-size: clamp(1.7rem, 3vw, 2.5rem) !important;
+	line-height: 1.2 !important;
+	text-align: center;
+}
+
+.project-constellation__description {
+	max-width: 44rem;
+	margin: 0.6rem auto 0;
+	color: var(--muted) !important;
+	font-size: 1rem !important;
+	text-align: center;
+}
+
+.project-constellation__toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.project-constellation__views,
+.project-constellation__connections {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.project-constellation__views button,
+.project-constellation__connections button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.42rem;
+	min-height: 2.35rem;
+	padding: 0.45rem 0.72rem;
+	border: 1px solid rgba(242, 240, 223, 0.18);
+	background: transparent;
+	color: var(--pc-soft);
+	font-family: "Valkyrie Small Caps", "Valkyrie", serif;
+	font-size: 0.7rem;
+	text-transform: lowercase;
+	cursor: pointer;
+	transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.project-constellation__views button[aria-pressed="true"],
+.project-constellation__views button:hover {
+	border-color: var(--pc-violet);
+	background: var(--pc-violet);
+	color: var(--pc-night);
+}
+
+.project-constellation__connections > span {
+	margin-right: 0.25rem;
+	color: var(--pc-soft);
+	font-size: 0.68rem;
+}
+
+.project-constellation__connections button {
+	border-color: transparent;
+}
+
+.project-constellation__connections button[aria-pressed="true"] {
+	color: var(--pc-paper);
+}
+
+.project-line-key {
+	width: 0.9rem;
+	border-top: 1px solid var(--pc-violet);
+	opacity: 0.68;
+}
+
+.project-line-key--type {
+	border-top-color: var(--pc-coral);
+	border-top-style: dashed;
+}
+
+.project-line-key--client {
+	border-top-color: var(--pc-mint);
+	border-top-style: dotted;
+}
+
+.project-line-key--topic {
+	border-top-color: var(--pc-violet);
+	border-top-style: solid;
+}
+
+.project-constellation__frame {
+	border: 1px solid rgba(242, 240, 223, 0.2);
+	background: #0e0d18;
+	box-shadow: 0 1.3rem 5rem rgba(0, 0, 0, 0.2);
+}
+
+.project-constellation__label,
+.project-constellation__footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.75rem 1rem;
+	color: var(--pc-soft);
+	font-family: "Valkyrie Small Caps", "Valkyrie", serif;
+	font-size: 0.66rem;
+	letter-spacing: 0.03em;
+	text-transform: lowercase;
+}
+
+.project-constellation__label {
+	border-bottom: 1px solid rgba(242, 240, 223, 0.12);
+}
+
+.project-constellation__label b {
+	color: var(--pc-coral);
+	font-weight: 400;
+}
+
+.project-map {
+	position: relative;
+	height: clamp(31rem, 54vw, 44rem);
+	overflow: hidden;
+	isolation: isolate;
+	background:
+		radial-gradient(circle at 50% 50%, rgba(67, 57, 94, 0.18), transparent 50%),
+		radial-gradient(1px 1px at 9% 22%, rgba(242, 240, 223, 0.7), transparent 2px),
+		radial-gradient(1px 1px at 61% 14%, rgba(242, 240, 223, 0.6), transparent 2px),
+		radial-gradient(1px 1px at 88% 73%, rgba(242, 240, 223, 0.45), transparent 2px),
+		radial-gradient(1px 1px at 21% 79%, rgba(242, 240, 223, 0.4), transparent 2px),
+		#0e0d18;
+}
+
+.project-map__lines,
+.project-map__labels,
+.project-map__nodes {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.project-map__lines {
+	z-index: 1;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.project-map__lines line,
+.project-map__lines path {
+	fill: none;
+	stroke: rgba(242, 240, 223, 0.42);
+	stroke-width: 0.8;
+	vector-effect: non-scaling-stroke;
+}
+
+.project-map__connections line,
+.project-map__connections path {
+	opacity: 0.26;
+	transition: opacity 180ms ease, stroke-width 180ms ease;
+}
+
+.project-map__connections .connection--type {
+	stroke: var(--pc-coral);
+	stroke-dasharray: 5 5;
+}
+
+.project-map__connections .connection--client {
+	stroke: var(--pc-mint);
+	stroke-dasharray: 1 4;
+	stroke-linecap: round;
+}
+
+.project-map__connections .connection--topic {
+	stroke: var(--pc-violet);
+}
+
+.project-map__connections .connection--muted {
+	opacity: 0.035;
+}
+
+.project-map__connections .connection--highlight {
+	opacity: 0.95;
+	stroke-width: 1.3;
+}
+
+.project-map__labels {
+	z-index: 0;
+	pointer-events: none;
+}
+
+.project-map__label {
+	position: absolute;
+	color: var(--pc-paper);
+	font-family: "Valkyrie Small Caps", "Valkyrie", serif;
+	font-size: 0.7rem;
+	text-transform: lowercase;
+	white-space: nowrap;
+}
+
+.project-map__label--year {
+	top: 81%;
+	color: var(--pc-soft);
+	font-size: 0.65rem;
+	transform: translateX(-50%);
+}
+
+.project-map__axis-title {
+	position: absolute;
+	top: 91%;
+	left: 50%;
+	color: var(--pc-soft);
+	font-family: "Valkyrie Small Caps", "Valkyrie", serif;
+	font-size: 0.66rem;
+	transform: translateX(-50%);
+}
+
+.project-map__nodes {
+	z-index: 2;
+	pointer-events: none;
+}
+
+.project-map__star {
+	position: absolute;
+	display: grid;
+	width: clamp(28px, 3vw, 38px);
+	height: clamp(28px, 3vw, 38px);
+	padding: 3px;
+	transform: translate(-50%, -50%);
+	place-items: center;
+	border: 1px solid rgba(242, 240, 223, 0.6);
+	background: #171625;
+	box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+	cursor: pointer;
+	pointer-events: auto;
+	transition:
+		left 850ms cubic-bezier(0.2, 0.75, 0.22, 1),
+		top 850ms cubic-bezier(0.2, 0.75, 0.22, 1),
+		border-color 180ms ease,
+		box-shadow 180ms ease;
+	animation: project-star-appear 600ms both;
+}
+
+.project-map__star[hidden] {
+	display: none;
+}
+
+.project-map__star::after {
+	position: absolute;
+	inset: -5px;
+	border: 1px solid transparent;
+	content: "";
+	transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.project-map__star:hover,
+.project-map__star:focus-visible,
+.project-map__star.is-selected {
+	z-index: 4;
+	border-color: var(--pc-coral);
+	box-shadow: 0 0 18px rgba(255, 120, 109, 0.45);
+	outline: none;
+}
+
+.project-map__star:hover::after,
+.project-map__star:focus-visible::after,
+.project-map__star.is-selected::after {
+	border-color: rgba(255, 120, 109, 0.6);
+	transform: rotate(45deg);
+}
+
+.project-map__star img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.project-map__fallback {
+	color: var(--pc-coral);
+	font-size: 0.8rem;
+}
+
+.project-map__tooltip {
+	position: absolute;
+	z-index: 6;
+	width: max-content;
+	max-width: min(19rem, 42vw);
+	padding: 0.65rem 0.8rem;
+	border: 1px solid var(--pc-coral);
+	background: rgba(17, 16, 29, 0.97);
+	box-shadow: 0 0.6rem 1.5rem rgba(0, 0, 0, 0.35);
+	color: var(--pc-paper);
+	font-size: 0.76rem;
+	line-height: 1.4;
+	pointer-events: none;
+}
+
+.project-map__tooltip strong,
+.project-map__tooltip span {
+	display: block;
+}
+
+.project-map__tooltip span {
+	margin-top: 0.18rem;
+	color: var(--pc-soft);
+	font-family: "Valkyrie Small Caps", "Valkyrie", serif;
+	font-size: 0.64rem;
+}
+
+.project-constellation__footer {
+	min-height: 3.2rem;
+	border-top: 1px solid rgba(242, 240, 223, 0.12);
+}
+
+.project-constellation__footer p {
+	margin: 0;
+	font-size: 0.66rem !important;
+	line-height: 1.35;
+}
+
+.project-constellation__footer p:first-child {
+	color: #888599 !important;
+}
+
+.project-constellation__count {
+	color: var(--pc-paper) !important;
+	white-space: nowrap;
+}
+
+.project-constellation__count b {
+	padding-left: 0.35rem;
+	color: var(--pc-coral);
+	font-weight: 400;
+}
+
+.project-constellation__mobile-note {
+	display: none;
+	color: var(--pc-soft) !important;
+	font-size: 0.76rem !important;
+}
+
+.project-detail {
+	width: min(55rem, calc(100vw - 2rem));
+	max-width: none;
+	max-height: min(90vh, 52rem);
+	padding: 0;
+	overflow: auto;
+	border: 1px solid var(--pc-coral);
+	background: #191827;
+	color: var(--pc-paper);
+}
+
+.project-detail::backdrop {
+	background: rgba(5, 4, 12, 0.82);
+	backdrop-filter: blur(5px);
+}
+
+.project-detail__close {
+	position: sticky;
+	z-index: 2;
+	top: 0.65rem;
+	float: right;
+	width: 2.3rem;
+	height: 2.3rem;
+	margin: 0.65rem 0.65rem -2.95rem 0;
+	border: 1px solid var(--pc-coral);
+	background: var(--pc-night);
+	color: var(--pc-paper);
+	font: inherit;
+	font-size: 1.5rem;
+	cursor: pointer;
+}
+
+.project-detail__layout {
+	display: grid;
+	grid-template-columns: 1.05fr 0.95fr;
+	min-height: 28rem;
+}
+
+.project-detail__layout > img {
+	width: 100%;
+	height: 100%;
+	min-height: 28rem;
+	object-fit: cover;
+	background: var(--pc-night);
+}
+
+.project-detail__copy {
+	align-self: center;
+	padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+.project-detail__format {
+	margin: 0 0 1rem !important;
+	color: var(--pc-mint) !important;
+	font-family: "Valkyrie Small Caps", "Valkyrie", serif;
+	font-size: 0.72rem !important;
+	text-transform: lowercase;
+}
+
+.project-detail__copy h2 {
+	margin: 0;
+	font-size: clamp(2.2rem, 4vw, 3.7rem);
+	font-weight: 400;
+	line-height: 1;
+}
+
+.project-detail__description {
+	color: #d3d0db !important;
+	font-size: 0.95rem !important;
+}
+
+.project-detail__meta {
+	display: grid;
+	grid-template-columns: 4.5rem 1fr;
+	gap: 0.45rem 0.8rem;
+	margin: 1.4rem 0;
+	font-size: 0.78rem;
+}
+
+.project-detail__meta dt {
+	color: var(--pc-soft);
+}
+
+.project-detail__meta dd {
+	margin: 0;
+}
+
+.project-detail__link {
+	color: var(--pc-paper) !important;
+	font-size: 0.85rem !important;
+}
+
+@keyframes project-star-appear {
+	from { opacity: 0; scale: 0.25; }
+	to { opacity: 1; scale: 1; }
+}
+
+@media (max-width: 900px) {
+	.project-constellation__toolbar {
+		align-items: flex-start;
+		flex-direction: column;
+	}
+}
+
+@media (max-width: 650px) {
+	.project-constellation {
+		width: 100%;
+		margin-block: 0;
+		padding-inline: var(--page-gutter);
+	}
+
+	.project-constellation__intro {
+		display: block;
+	}
+
+	.project-constellation__intro h2 {
+		font-size: 1rem;
+	}
+
+	.project-constellation__toolbar {
+		gap: 0.75rem;
+	}
+
+	.project-constellation__views {
+		width: 100%;
+	}
+
+	.project-constellation__views button {
+		flex: 1;
+		justify-content: center;
+		padding-inline: 0.35rem;
+		font-size: 0.64rem;
+	}
+
+	.project-constellation__connections {
+		flex-wrap: wrap;
+	}
+
+	.project-constellation__frame {
+		overflow-x: auto;
+	}
+
+	.project-constellation__label,
+	.project-map {
+		width: 800px;
+	}
+
+	.project-map {
+		height: 31rem;
+	}
+
+	.project-constellation__label > span:last-child {
+		display: none;
+	}
+
+	.project-constellation__mobile-note {
+		display: block;
+	}
+
+	.project-map__star {
+		width: 30px;
+		height: 30px;
+	}
+
+	.project-detail__layout {
+		grid-template-columns: 1fr;
+	}
+
+	.project-detail__layout > img {
+		min-height: 13rem;
+		height: 13rem;
+	}
+
+	.project-detail__copy {
+		padding: 1.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project-map__star,
+	.project-constellation__views button,
+	.project-constellation__connections button {
+		transition-duration: 0.01ms;
+		animation-duration: 0.01ms;
+	}
+}
+
+.project-constellation__views button,
+.project-constellation__connections button {
+	border-color: var(--rule);
+	color: var(--muted);
+}
+
+.project-constellation__views button[aria-pressed="true"],
+.project-constellation__views button:hover {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--background);
+}
+
+.project-constellation__connections button[aria-pressed="true"] {
+	color: var(--text);
+}
+
+.project-constellation__frame {
+	border-color: var(--rule);
+	background: transparent;
+	box-shadow: none;
+}
+
+.project-constellation__label,
+.project-constellation__footer {
+	color: var(--muted);
+}
+
+.project-constellation__label {
+	border-color: var(--rule);
+}
+
+.project-map {
+	background:
+		radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent-lilac) 5%, transparent), transparent 55%),
+		radial-gradient(1px 1px at 9% 22%, rgba(15, 3, 38, 0.3), transparent 2px),
+		radial-gradient(1px 1px at 61% 14%, rgba(15, 3, 38, 0.22), transparent 2px),
+		radial-gradient(1px 1px at 88% 73%, rgba(15, 3, 38, 0.24), transparent 2px),
+		radial-gradient(1px 1px at 21% 79%, rgba(15, 3, 38, 0.2), transparent 2px),
+		color-mix(in srgb, var(--background) 96%, var(--accent-lilac));
+}
+
+.project-map__lines line,
+.project-map__lines path {
+	stroke: rgba(15, 3, 38, 0.24);
+}
+
+#project-map-axis .project-map__stem {
+	stroke: color-mix(in srgb, var(--accent) 50%, transparent);
+	stroke-dasharray: 2 4;
+}
+
+.project-map__connections .connection--type {
+	stroke: var(--accent);
+}
+
+.project-map__connections .connection--client {
+	stroke: var(--accent-teal);
+}
+
+.project-map__connections .connection--topic {
+	stroke: var(--accent-lilac);
+}
+
+.project-map__connections line,
+.project-map__connections path {
+	opacity: 0.32;
+}
+
+.project-map__labels .project-map__label--year,
+.project-map__labels .project-map__axis-title {
+	color: var(--muted);
+}
+
+.project-map__star {
+	border-color: color-mix(in srgb, var(--project-star-color, var(--accent)) 70%, var(--rule));
+	background: var(--background);
+	box-shadow: 0 2px 6px rgba(15, 3, 38, 0.16);
+}
+
+.project-map__star:hover,
+.project-map__star:focus-visible,
+.project-map__star.is-selected {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.project-map__star:hover::after,
+.project-map__star:focus-visible::after,
+.project-map__star.is-selected::after {
+	border-color: var(--accent);
+}
+
+.project-map__tooltip {
+	border-color: var(--accent);
+	background: var(--background);
+	box-shadow: 0 0.5rem 1.2rem rgba(15, 3, 38, 0.16);
+	color: var(--text);
+}
+
+.project-map__tooltip span {
+	color: var(--muted);
+}
+
+.project-constellation__footer {
+	border-color: var(--rule);
+}
+
+.project-constellation__footer p:first-child {
+	color: var(--muted) !important;
+}
+
+.project-constellation__count {
+	color: var(--text) !important;
+}
+
+.project-constellation__count b {
+	color: var(--accent);
+}
+
+.project-constellation__mobile-note {
+	color: var(--muted) !important;
+}
+
+.project-detail {
+	border-color: var(--accent);
+	background: var(--background);
+	color: var(--text);
+}
+
+.project-detail::backdrop {
+	background: rgba(15, 3, 38, 0.48);
+}
+
+.project-detail__close {
+	border-color: var(--accent);
+	background: var(--background);
+	color: var(--text);
+}
+
+.project-detail__format {
+	color: var(--accent) !important;
+}
+
+.project-detail__description,
+.project-detail__link {
+	color: var(--text) !important;
+}
+
+.project-detail__meta dt {
+	color: var(--muted);
+}
+
+.project-detail__layout > img {
+	background: color-mix(in srgb, var(--background) 94%, var(--accent));
+}

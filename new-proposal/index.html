@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11101d">
+  <meta name="description" content="Simone Ramello connects science and people through communication strategy, writing, visual storytelling and public engagement. Explore a constellation of projects.">
+  <title>Simone Ramello — A constellation of science stories</title>
+  <link rel="icon" href="../puzzle.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Simone Ramello, home">
+      <span class="brand__symbol" aria-hidden="true">✳</span>
+      <span>Simone Ramello</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#projects">Projects</a>
+      <a href="#practice">What I do</a>
+      <a href="#about">About</a>
+      <a class="site-nav__contact" href="mailto:ciao@simoneramello.it">Let’s talk <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+    <a href="#projects">Projects</a>
+    <a href="#practice">What I do</a>
+    <a href="#about">About</a>
+    <a href="mailto:ciao@simoneramello.it">Let’s talk ↗</a>
+  </nav>
+
+  <main id="top">
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro__copy">
+        <p class="eyebrow"><span class="live-dot"></span> Independent science communicator <span>·</span> Torino, Italy</p>
+        <h1 id="intro-title">Science doesn’t happen in a vacuum.<br><em>Neither should its stories.</em></h1>
+        <p class="intro__deck">I connect research with people through words, images and experiences—making complex ideas clear without losing their wonder.</p>
+        <a class="intro__jump" href="#projects">Explore the constellation <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="intro__orbit" aria-hidden="true">
+        <span class="orbit orbit--one"></span><span class="orbit orbit--two"></span>
+        <span class="orbit orbit--three"></span><i class="orbit-core"></i>
+        <i class="orbit-dot orbit-dot--one"></i><i class="orbit-dot orbit-dot--two"></i>
+        <span class="orbit-caption">ideas<br>in orbit</span>
+      </div>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="project-heading">
+        <div>
+          <p class="eyebrow">The work, connected</p>
+          <h2 id="projects-title">A constellation<br>of <em>projects.</em></h2>
+        </div>
+        <p class="project-heading__note">Every project has its own orbit. Explore how the work connects across formats, collaborators and ideas.</p>
+      </div>
+
+      <div class="map-toolbar">
+        <div class="view-switch" role="group" aria-label="Choose a project visualization">
+          <button type="button" data-view="type" aria-pressed="true">Constellation</button>
+          <button type="button" data-view="timeline" aria-pressed="false">Timeline</button>
+          <button type="button" data-view="topic" aria-pressed="false">Topics</button>
+        </div>
+        <div class="connection-switch" role="group" aria-label="Highlight shared project connections">
+          <span>Connect by</span>
+          <button type="button" data-connection="type" aria-pressed="true"><i class="line-key line-key--type"></i>Format</button>
+          <button type="button" data-connection="client" aria-pressed="false"><i class="line-key line-key--client"></i>Client</button>
+          <button type="button" data-connection="topic" aria-pressed="false"><i class="line-key line-key--topic"></i>Topic</button>
+        </div>
+      </div>
+
+      <div class="map-frame">
+        <div class="map-label map-label--top"><span id="map-caption">Grouped by format</span><span class="map-hint">Select a star to get closer <span aria-hidden="true">↗</span></span></div>
+        <div class="sky" id="sky">
+          <svg class="map-lines" id="map-lines" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <svg class="map-lines map-lines--connections" id="connection-lines" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="map-axis" id="map-axis" aria-hidden="true"></div>
+          <div class="map-regions" id="map-regions" aria-label="Project constellation"></div>
+          <div class="map-nodes" id="map-nodes" aria-label="Projects"></div>
+          <div class="map-tooltip" id="map-tooltip" role="status" hidden></div>
+          <div class="empty-note" id="empty-note" hidden>No projects in this view.</div>
+        </div>
+        <div class="map-label map-label--bottom">
+          <p id="map-instruction">Hover or focus a star for a quick read. Select it for the full story.</p>
+          <p class="project-count"><span id="project-count">—</span> projects <span aria-hidden="true">✳</span></p>
+        </div>
+      </div>
+      <p class="map-mobile-note">On smaller screens, scroll the map horizontally to explore the full field.</p>
+    </section>
+
+    <section class="practice" id="practice" aria-labelledby="practice-title">
+      <div class="practice__intro">
+        <p class="eyebrow">What I bring into orbit</p>
+        <h2 id="practice-title">Rigour, with room for <em>curiosity.</em></h2>
+        <p>From the first big question to the final pixel, I help research teams find the right shape and voice for their ideas.</p>
+      </div>
+      <div class="practice__list">
+        <article><span>01</span><div><h3>Strategy &amp; editorial</h3><p>Communication plans, digital presence and editorial direction for research teams and institutions.</p></div><b aria-hidden="true">↗</b></article>
+        <article><span>02</span><div><h3>Visual storytelling</h3><p>Illustration, data visualisation and information design—clarity grounded in evidence.</p></div><b aria-hidden="true">↗</b></article>
+        <article><span>03</span><div><h3>Writing &amp; media</h3><p>Articles, interviews, video and audio that bring research and the people behind it into focus.</p></div><b aria-hidden="true">↗</b></article>
+        <article><span>04</span><div><h3>Training &amp; engagement</h3><p>Storytelling workshops, outreach and participatory formats built around real audiences.</p></div><b aria-hidden="true">↗</b></article>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about__image"><img src="../IMG_4044.jpeg" alt="Simone Ramello speaking at an event" loading="lazy"><span>Curiosity is a method.</span></div>
+      <div class="about__copy">
+        <p class="eyebrow">A little about me</p>
+        <h2 id="about-title">A mathematician who found a way <em>around.</em></h2>
+        <p>I’m Simone: a science communicator, writer and visual storyteller. My route here passed through a PhD in mathematics and a master’s in science communication. That mix helps me move between specialist detail and the bigger picture.</p>
+        <p>I work with the Quantitative Biology group, the Italian National Node of MIRRI-ERIC and the Euro-Mediterranean Center on Climate Change. I also co-founded <a href="https://collettivo-ottavia.it">Collettivo Ottavia</a>, an urban lab exploring data, society and education.</p>
+        <div class="about__credentials"><span>PhD Mathematics <b>2021–24</b></span><span>Science Communication <b>2024–26</b></span><span>Independent practice <b>Now</b></span></div>
+      </div>
+    </section>
+
+    <section class="quote" aria-label="Client testimonial">
+      <span aria-hidden="true">“</span>
+      <blockquote>Simone combines and conveys a sense of ease and humour with solid knowledge and experience so well.</blockquote>
+      <p>Victoria Liesche <span>·</span> Science Communication &amp; Public Relations, Mathematics Münster</p>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="contact__starfield" aria-hidden="true"></div>
+      <p class="eyebrow">Have a question, a project, a big idea?</p>
+      <h2 id="contact-title">Let’s put it<br><em>into orbit.</em></h2>
+      <a href="mailto:ciao@simoneramello.it">ciao@simoneramello.it <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#top"><span class="brand__symbol" aria-hidden="true">✳</span>Simone Ramello</a>
+    <p>© Simone Ramello <span>·</span> VAT 01771300058</p>
+    <div><a href="https://www.linkedin.com/in/simone-ramello/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="mailto:ciao@simoneramello.it">Email ↗</a></div>
+  </footer>
+
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close project details">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+</body>
+</html>
