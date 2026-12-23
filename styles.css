@@ -197,8 +197,21 @@ strong {
 	width: 100%;
 	min-height: 0;
 	margin: 0;
-	padding: 0;
+	padding: 0.75rem 0 0;
 	border: 0;
+	border-top: 1px solid var(--rule);
+}
+
+.spectra-link {
+	display: block;
+	flex: 0 0 auto;
+	width: min(70%, 8.5rem);
+	margin: 0 auto 0.75rem;
+}
+
+.spectra-link img {
+	width: 100%;
+	height: auto;
 }
 
 .sidebar-about {
@@ -257,6 +270,10 @@ strong {
 .sidebar-about .education li {
 	font-size: 0.76rem;
 	line-height: 1.35;
+}
+
+.sidebar-about .education li:last-child {
+	border-bottom: 0;
 }
 
 .sidebar-about .education span {
@@ -1379,6 +1396,12 @@ main[data-page="training"] > .training-detail {
 		width: 100%;
 		padding: 0.8rem var(--gutter) 0;
 		border: 0;
+		border-top: 1px solid var(--rule);
+	}
+
+	.spectra-link {
+		width: min(45%, 8.5rem);
+		margin-bottom: 0.75rem;
 	}
 
 	.site-nav {
