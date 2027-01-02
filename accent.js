@@ -16,6 +16,55 @@ accentButtons.forEach(button => {
 	button.addEventListener("click", () => setAccent(button.dataset.accent));
 });
 
+const serviceTabs = [...document.querySelectorAll(".services-tab")];
+const servicePanels = serviceTabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+
+serviceTabs.forEach((tab, index) => {
+	tab.prepend(servicePanels[index].querySelector(".service-icon"));
+});
+
+function activateServiceTab(index, moveFocus = false) {
+	serviceTabs.forEach((tab, tabIndex) => {
+		const isActive = tabIndex === index;
+		const panel = servicePanels[tabIndex];
+
+		tab.setAttribute("aria-selected", String(isActive));
+		tab.tabIndex = isActive ? 0 : -1;
+		panel.hidden = !isActive;
+		panel.classList.remove("is-entering");
+
+		if (isActive) {
+			void panel.offsetWidth;
+			panel.classList.add("is-entering");
+		}
+	});
+
+	if (moveFocus) {
+		serviceTabs[index].focus();
+	}
+}
+
+serviceTabs.forEach((tab, index) => {
+	tab.addEventListener("click", () => activateServiceTab(index));
+	tab.addEventListener("keydown", event => {
+		let nextIndex;
+		if (event.key === "ArrowRight") {
+			nextIndex = (index + 1) % serviceTabs.length;
+		} else if (event.key === "ArrowLeft") {
+			nextIndex = (index - 1 + serviceTabs.length) % serviceTabs.length;
+		} else if (event.key === "Home") {
+			nextIndex = 0;
+		} else if (event.key === "End") {
+			nextIndex = serviceTabs.length - 1;
+		} else {
+			return;
+		}
+
+		event.preventDefault();
+		activateServiceTab(nextIndex, true);
+	});
+});
+
 document.querySelectorAll("details.service-item").forEach(service => {
 	const summary = service.querySelector(".service-summary");
 	const examples = service.querySelector(".service-examples");
@@ -48,6 +97,7 @@ document.querySelectorAll("details.service-item").forEach(service => {
 const trainingDetail = document.querySelector("#training-detail");
 if (trainingDetail) {
 	const main = trainingDetail.closest("main");
+	const trainingTab = document.querySelector("#service-tab-training");
 	const trainingService = document.querySelector("#training-service");
 	const trainingTitle = document.querySelector("#training-detail-title");
 	const homePageTitle = document.title;
@@ -62,7 +112,11 @@ if (trainingDetail) {
 			window.scrollTo({ top: 0, behavior: "instant" });
 			trainingTitle.focus({ preventScroll: true });
 		} else if (window.location.hash === "#services") {
-			trainingService.open = true;
+			if (trainingTab) {
+				activateServiceTab(serviceTabs.indexOf(trainingTab));
+			} else if (trainingService) {
+				trainingService.open = true;
+			}
 		}
 	}
 

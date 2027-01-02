@@ -535,7 +535,8 @@ strong {
 }
 
 .services .portfolio-link,
-.newsletter .portfolio-link {
+.newsletter .portfolio-link,
+.services-tab {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.45rem;
@@ -559,13 +560,16 @@ strong {
 .services .portfolio-link:hover,
 .services .portfolio-link:focus-visible,
 .newsletter .portfolio-link:hover,
-.newsletter .portfolio-link:focus-visible {
+.newsletter .portfolio-link:focus-visible,
+.services-tab:hover,
+.services-tab:focus-visible {
 	background-size: 100% 100%;
 	color: var(--accent);
 }
 
 .services .portfolio-link:focus-visible,
-.newsletter .portfolio-link:focus-visible {
+.newsletter .portfolio-link:focus-visible,
+.services-tab:focus-visible {
 	outline: 2px solid var(--background);
 	outline-offset: 3px;
 }
@@ -582,6 +586,7 @@ strong {
 }
 
 .services > .section-heading,
+.services > .services-tabs,
 .services > .services-list,
 .clients > .section-heading,
 .clients > .client-list {
@@ -756,6 +761,7 @@ main[data-page="training"] > .training-detail {
 .training-detail__hero {
 	height: clamp(14rem, 32vw, 29rem);
 	margin: 0;
+	border: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
 	overflow: hidden;
 	background: color-mix(in srgb, var(--accent) 8%, var(--background));
 }
@@ -919,19 +925,64 @@ main[data-page="training"] > .training-detail {
 }
 
 .service-item {
-	border-top: 1px solid color-mix(in srgb, var(--background) 32%, transparent);
+	border-top: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
 }
 
-.service-item:last-child {
-	border-bottom: 1px solid color-mix(in srgb, var(--background) 32%, transparent);
+.service-item:not(.service-panel):last-child {
+	border-bottom: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.service-panel {
+	border-bottom: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+.services-tabs {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: clamp(0.35rem, 1.5vw, 1rem);
+	margin-block: 0 1.5rem;
+}
+
+.services-tab {
+	min-width: 0;
+	justify-content: center;
+	min-height: 3rem;
+	padding: 0.55rem 0.65rem;
+	cursor: pointer;
+}
+
+.services-tab[aria-selected="true"] {
+	border-color: var(--accent);
+	background: var(--background);
+	color: var(--accent);
+	background-size: 100% 100%;
+}
+
+.services-tab:focus-visible,
+.service-panel:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 4px;
+}
+
+.service-summary:focus-visible {
+	outline: 2px solid var(--background);
+	outline-offset: 4px;
+}
+
+.service-panel__intro {
+	padding: 1.5rem 0;
 }
 
 .service-summary {
 	display: grid;
-	grid-template-columns: 2rem minmax(0, 1fr) max-content;
+	grid-template-columns: 2rem minmax(0, 1fr);
 	align-items: center;
 	gap: 1rem;
 	padding: 1.5rem 0;
+}
+
+.service-summary {
+	grid-template-columns: 2rem minmax(0, 1fr) max-content;
 	cursor: pointer;
 	list-style: none;
 }
@@ -940,18 +991,14 @@ main[data-page="training"] > .training-detail {
 	display: none;
 }
 
-.service-summary:focus-visible {
-	outline: 2px solid var(--background);
-	outline-offset: 4px;
-}
-
+.service-panel__intro .service-summary__copy,
 .service-summary__copy {
 	display: grid;
 	gap: 0.35rem;
 }
 
 .service-summary__copy strong {
-	color: var(--background);
+	color: var(--accent);
 	font-size: clamp(1.1rem, 1.5vw, 1.4rem);
 	font-style: italic;
 	font-weight: 400;
@@ -959,8 +1006,14 @@ main[data-page="training"] > .training-detail {
 }
 
 .service-summary__copy > span {
-	color: var(--background);
+	color: var(--text);
 	font-size: 0.95rem;
+	line-height: 1.45;
+}
+
+.service-panel__intro .service-summary__copy > span {
+	color: var(--text);
+	font-size: 1.425rem;
 	line-height: 1.45;
 }
 
@@ -1002,27 +1055,36 @@ main[data-page="training"] > .training-detail {
 
 .services {
 	border-top: 1px solid var(--text);
-	border-bottom: 1px solid var(--text);
-	background: var(--accent);
-	color: var(--background);
+	background: var(--background);
+	color: var(--text);
 }
 
-.services .service-icon,
 .services .services-list h3 {
 	color: var(--text);
 }
 
+.services .service-item:not(.service-panel) .service-icon {
+	color: var(--text);
+}
+
+.services-tab .service-icon {
+	width: 1rem;
+	height: 1rem;
+	flex: 0 0 auto;
+	color: var(--text);
+}
+
 .services .section-heading h2 em {
-	color: var(--background);
+	color: var(--accent);
 }
 
 .services .services-list p strong,
 .services .services-list p em {
-	color: var(--background);
+	color: var(--accent);
 }
 
 .services .services-list p {
-	color: var(--background);
+	color: var(--text);
 }
 
 .service-icon {
@@ -1167,6 +1229,14 @@ main[data-page="training"] > .training-detail {
 	}
 }
 
+.service-item[open]:not(.is-closing) .service-examples {
+	animation: service-examples-open 420ms ease-out both;
+}
+
+.service-item.is-closing .service-examples {
+	animation: service-examples-close 420ms ease-in both;
+}
+
 @keyframes service-examples-open {
 	from {
 		opacity: 0;
@@ -1177,14 +1247,6 @@ main[data-page="training"] > .training-detail {
 		opacity: 1;
 		transform: translateY(0);
 	}
-}
-
-.service-item[open]:not(.is-closing) .service-examples {
-	animation: service-examples-open 420ms ease-out both;
-}
-
-.service-item.is-closing .service-examples {
-	animation: service-examples-close 420ms ease-in both;
 }
 
 @keyframes service-examples-close {
@@ -1200,6 +1262,22 @@ main[data-page="training"] > .training-detail {
 		opacity: 0;
 		padding-bottom: 0;
 		transform: translateY(-0.65rem);
+	}
+}
+
+.service-panel.is-entering {
+	animation: service-panel-enter 320ms ease-out both;
+}
+
+@keyframes service-panel-enter {
+	from {
+		opacity: 0;
+		transform: translateY(0.5rem);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
 	}
 }
 
@@ -1275,6 +1353,16 @@ main[data-page="training"] > .training-detail {
 		gap: 0.75rem;
 	}
 
+	.services-tabs {
+		display: flex;
+		overflow-x: auto;
+		scrollbar-width: thin;
+	}
+
+	.services-tab {
+		flex: 0 0 auto;
+	}
+
 	.service-summary {
 		grid-template-columns: 1.7rem minmax(0, 1fr);
 		gap: 0.75rem;
@@ -1333,6 +1421,11 @@ main[data-page="training"] > .training-detail {
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.service-panel.is-entering,
+	.service-item[open]:not(.is-closing) .service-examples,
+	.service-item.is-closing .service-examples {
+		animation-duration: 0.01ms;
+	}
 	:root {
 		scroll-behavior: auto;
 	}
