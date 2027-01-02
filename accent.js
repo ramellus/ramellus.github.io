@@ -23,6 +23,11 @@ serviceTabs.forEach((tab, index) => {
 	tab.prepend(servicePanels[index].querySelector(".service-icon"));
 });
 
+document.querySelectorAll(".service-examples .project-card__image img").forEach(image => {
+	const imageUrl = new URL(image.getAttribute("src"), document.baseURI);
+	image.parentElement.style.setProperty("--duotone-mask", `url("${imageUrl.href}")`);
+});
+
 function activateServiceTab(index, moveFocus = false) {
 	serviceTabs.forEach((tab, tabIndex) => {
 		const isActive = tabIndex === index;

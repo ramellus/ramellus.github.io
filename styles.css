@@ -619,7 +619,9 @@ strong {
 }
 
 .service-examples .project-card__image {
+	position: relative;
 	aspect-ratio: 16 / 9;
+	background: var(--accent);
 }
 
 .project-card__image img {
@@ -627,6 +629,47 @@ strong {
 	height: 100%;
 	object-fit: cover;
 	transition: transform 350ms ease;
+}
+
+@supports (mask-mode: luminance) and (mask-image: url("")) {
+	.service-examples .project-card__image img {
+		opacity: 0;
+		transition: opacity 240ms ease, transform 350ms ease;
+	}
+
+	.service-examples .project-card__image::after {
+		position: absolute;
+		z-index: 1;
+		inset: 0;
+		background: var(--background);
+		content: "";
+		mask-image: var(--duotone-mask);
+		mask-mode: luminance;
+		mask-position: center;
+		mask-repeat: no-repeat;
+		mask-size: cover;
+		opacity: 1;
+		pointer-events: none;
+		transition: opacity 240ms ease;
+	}
+
+	.service-examples .project-card__image--contain::after {
+		mask-size: contain;
+	}
+
+	.service-examples .project-card__image--cover::after {
+		mask-position: top;
+	}
+
+	.service-examples .project-card__image:hover img,
+	.service-examples .project-card__image:focus-visible img {
+		opacity: 1;
+	}
+
+	.service-examples .project-card__image:hover::after,
+	.service-examples .project-card__image:focus-visible::after {
+		opacity: 0;
+	}
 }
 
 .project-card__image--contain {
