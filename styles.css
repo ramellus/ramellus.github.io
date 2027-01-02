@@ -620,6 +620,7 @@ strong {
 
 .service-examples .project-card__image {
 	position: relative;
+	isolation: isolate;
 	aspect-ratio: 16 / 9;
 	background: var(--accent);
 }
@@ -631,9 +632,22 @@ strong {
 	transition: transform 350ms ease;
 }
 
-@supports (mask-mode: luminance) and (mask-image: url("")) {
+.service-examples .project-card__image img {
+	filter: grayscale(1);
+	mix-blend-mode: screen;
+	transition: filter 240ms ease, transform 350ms ease;
+}
+
+.service-examples .project-card__image:hover img,
+.service-examples .project-card__image:focus-visible img {
+	filter: none;
+	mix-blend-mode: normal;
+}
+
+@supports (mask-mode: luminance) {
 	.service-examples .project-card__image img {
 		opacity: 0;
+		mix-blend-mode: normal;
 		transition: opacity 240ms ease, transform 350ms ease;
 	}
 
